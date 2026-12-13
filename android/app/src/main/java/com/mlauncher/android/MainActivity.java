@@ -2,6 +2,9 @@ package com.mlauncher.android;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.DocumentsContract;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.media.MediaScannerConnection;
@@ -15,6 +18,9 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 /**
  * Prueba 1 de MLauncher para Android: solo comprueba que Fortnite 10.30 arranque dentro de MLauncher.
@@ -22,6 +28,7 @@ import java.io.FileWriter;
  */
 public class MainActivity extends Activity {
     static final String VERSION = "10.30";
+    static final int PICK_FOLDER = 1030;
     private TextView status;
 
     @Override
@@ -50,12 +57,16 @@ public class MainActivity extends Activity {
         help.setTextColor(Color.rgb(200, 200, 200));
         help.setTextSize(15);
         help.setText("Prueba 1: ¿arranca Fortnite " + VERSION + " dentro de MLauncher?\n\n"
-                + "1. Conecta el celular a la PC por USB (Transferir archivos).\n"
-                + "2. Copia el APK de " + VERSION + " y la carpeta FortniteGame a:\n   "
-                + dir.getAbsolutePath().replace("/storage/emulated/0/", "Teléfono/") + "\n"
+                + "1. Por USB, copia a cualquier carpeta del celular (por ejemplo Download/Fortnite " + VERSION + ")\n"
+                + "   el APK de " + VERSION + " y la carpeta FortniteGame.\n"
+                + "2. Pulsa ELEGIR CARPETA y escoge esa carpeta: MLauncher copia todo (unos minutos).\n"
                 + "3. Pulsa ABRIR " + VERSION + ".\n"
                 + "4. Pase lo que pase, regresa aquí y pulsa VER REGISTRO.");
         root.addView(help);
+
+        Button pick = button("ELEGIR CARPETA");
+        pick.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_FOLDER));
+        root.addView(pick);
 
         Button open = button("ABRIR " + VERSION);
         open.setOnClickListener(v -> openGame());
@@ -102,6 +113,81 @@ public class MainActivity extends Activity {
                 say("Error: " + t);
             }
         }).start();
+    }
+
+    // ---- Copiar desde la carpeta que eligió el usuario (selector de Android, sin permisos especiales) ----
+    private long copied, total;
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != PICK_FOLDER || result != RESULT_OK || data == null || data.getData() == null) return;
+        Uri tree = data.getData();
+        new Thread(() -> {
+            try {
+                String rootId = DocumentsContract.getTreeDocumentId(tree);
+                File dest = Builds.externalDir(this, VERSION);
+                dest.mkdirs();
+                copied = 0;
+                total = size(tree, rootId);
+                boolean apk = false, game = false;
+                for (String[] c : children(tree, rootId)) {          // c = {id, nombre, tipo, tamaño}
+                    boolean isDir = DocumentsContract.Document.MIME_TYPE_DIR.equals(c[2]);
+                    if (!isDir && c[1].toLowerCase().endsWith(".apk")) { copyFile(tree, c[0], new File(dest, c[1]), Long.parseLong(c[3])); apk = true; }
+                    else if (isDir && c[1].equalsIgnoreCase("FortniteGame")) { copyDir(tree, c[0], new File(dest, "FortniteGame")); game = true; }
+                }
+                say((apk ? "APK copiado. " : "No encontré el .apk en esa carpeta. ")
+                        + (game ? "FortniteGame copiada. " : "No encontré la carpeta FortniteGame. ")
+                        + (apk ? "Ya puedes pulsar ABRIR " + VERSION + "." : ""));
+            } catch (Throwable t) {
+                say("Error al copiar: " + t);
+            }
+        }).start();
+    }
+
+    private java.util.List<String[]> children(Uri tree, String id) {
+        java.util.List<String[]> out = new java.util.ArrayList<>();
+        Uri uri = DocumentsContract.buildChildDocumentsUriUsingTree(tree, id);
+        String[] cols = { DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE };
+        try (Cursor c = getContentResolver().query(uri, cols, null, null, null)) {
+            while (c != null && c.moveToNext())
+                out.add(new String[] { c.getString(0), c.getString(1), c.getString(2), String.valueOf(c.isNull(3) ? 0 : c.getLong(3)) });
+        }
+        return out;
+    }
+
+    private long size(Uri tree, String id) {
+        long sum = 0;
+        for (String[] c : children(tree, id))
+            sum += DocumentsContract.Document.MIME_TYPE_DIR.equals(c[2]) ? size(tree, c[0]) : Long.parseLong(c[3]);
+        return sum;
+    }
+
+    private void copyDir(Uri tree, String id, File dest) throws Exception {
+        dest.mkdirs();
+        for (String[] c : children(tree, id)) {
+            if (DocumentsContract.Document.MIME_TYPE_DIR.equals(c[2])) copyDir(tree, c[0], new File(dest, c[1]));
+            else copyFile(tree, c[0], new File(dest, c[1]), Long.parseLong(c[3]));
+        }
+    }
+
+    private void copyFile(Uri tree, String id, File dest, long length) throws Exception {
+        if (dest.exists() && dest.length() == length) { copied += length; return; }   // ya estaba: se salta (se puede reanudar)
+        Uri doc = DocumentsContract.buildDocumentUriUsingTree(tree, id);
+        long last = 0;
+        try (InputStream in = getContentResolver().openInputStream(doc); OutputStream out = new FileOutputStream(dest)) {
+            byte[] buf = new byte[1 << 20];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                copied += n;
+                if (copied - last > (32 << 20)) {
+                    last = copied;
+                    say("Copiando... " + (copied >> 20) + " / " + (total >> 20) + " MB\n" + dest.getName());
+                }
+            }
+        }
     }
 
     private void showLog() {
