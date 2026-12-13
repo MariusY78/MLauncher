@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.mlauncher.android'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.mlauncher.android'
+        minSdk 30            // ResourcesLoader (API 30) y AppComponentFactory (API 28)
+        targetSdk 28         // el juego viejo vive en este proceso; 28 = menos restricciones (W^X, APIs ocultas)
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+        versionName "0.1." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    signingConfigs {
+        release {
+            // GitHub Actions: la llave viene del secreto ANDROID_KEYSTORE (base64). Sin secreto se usa la de depuración.
+            def ks = System.getenv('MLAUNCHER_KEYSTORE')
+            if (ks && new File(ks).exists()) {
+                storeFile new File(ks)
+                storePassword System.getenv('MLAUNCHER_KEYSTORE_PASS') ?: 'mlauncher'
+                keyAlias 'mlauncher'
+                keyPassword System.getenv('MLAUNCHER_KEYSTORE_PASS') ?: 'mlauncher'
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig (System.getenv('MLAUNCHER_KEYSTORE') ? signingConfigs.release : signingConfigs.debug)
+        }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

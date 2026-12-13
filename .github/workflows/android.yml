@@ -1,0 +1,32 @@
+# Compila MLauncher para Android (carpeta android/) y lo publica en la release "android-latest".
+name: MLauncher Android
+on:
+  push:
+    paths: [ 'android/**', '.github/workflows/android.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: '8.7' }
+      - name: Llave de firma (secreto ANDROID_KEYSTORE en base64)
+        env: { KS: '${{ secrets.ANDROID_KEYSTORE }}' }
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/mlauncher.jks"; echo "MLAUNCHER_KEYSTORE=$RUNNER_TEMP/mlauncher.jks" >> "$GITHUB_ENV"; fi
+      - name: Compilar
+        env: { MLAUNCHER_KEYSTORE_PASS: '${{ secrets.ANDROID_KEYSTORE_PASS }}' }
+        run: gradle -p android assembleRelease --no-daemon
+      - name: Publicar en la release android-latest
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk MLauncher-Android.apk
+          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --prerelease --title "MLauncher Android (prueba)" --notes "Se actualiza solo con cada cambio en android/."
+          gh release upload android-latest MLauncher-Android.apk --clobber
+      - uses: actions/upload-artifact@v4
+        with: { name: MLauncher-Android, path: MLauncher-Android.apk }

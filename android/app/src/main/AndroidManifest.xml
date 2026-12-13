@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:glEsVersion="0x00030001" android:required="true" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- appComponentFactory: en el proceso :game carga el código del APK de Fortnite elegido (LoaderFactory). -->
+    <application
+        android:name="com.mlauncher.android.MLauncherApp"
+        android:appComponentFactory="com.mlauncher.android.LoaderFactory"
+        android:label="MLauncher"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:hardwareAccelerated="true"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:requestLegacyExternalStorage="true"
+        android:largeHeap="true">
+
+        <activity
+            android:name="com.mlauncher.android.MainActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- La actividad del juego (clase de Epic, viene del APK de Fortnite). Proceso aparte: cada partida arranca limpia. -->
+        <activity
+            android:name="com.epicgames.ue4.GameActivity"
+            android:process=":game"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+            <meta-data android:name="android.app.lib_name" android:value="UE4" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.EngineVersion" android:value="4.23.0" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.EngineBranch" android:value="++Fortnite+Release-10.30" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectVersion" android:value="1.0.0" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.DepthBufferPreference" android:value="0" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bPackageDataInsideApk" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bVerifyOBBOnStartUp" android:value="false" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bShouldHideUI" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectName" android:value="FortniteGame" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.AppType" android:value="Client" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bHasOBBFiles" android:value="false" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.BuildConfiguration" android:value="Shipping" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.CookedFlavors" android:value="ASTC" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bValidateTextureFormats" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bUseExternalFilesDir" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bPublicLogFiles" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bUseDisplayCutout" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bAllowIMU" android:value="false" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bSupportsVulkan" android:value="true" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.StartupPermissions" android:value="" />
+        </activity>
+        <!-- Solo en el proceso :game: agrega los recursos de Fortnite antes de que arranque la app de Epic. -->
+        <provider
+            android:name="com.mlauncher.android.GameProvider"
+            android:authorities="com.mlauncher.android.game"
+            android:process=":game"
+            android:exported="false"
+            android:initOrder="1000" />
+    </application>
+</manifest>
