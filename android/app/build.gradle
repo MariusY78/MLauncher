@@ -7,8 +7,8 @@ android {
         applicationId 'com.mlauncher.android'
         minSdk 30            // ResourcesLoader (API 30) y AppComponentFactory (API 28)
         targetSdk 28         // el juego viejo vive en este proceso; 28 = menos restricciones (W^X, APIs ocultas)
-        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
-        versionName "0.1." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+        versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName = "0.1." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
         ndk { abiFilters 'arm64-v8a' }
     }
     signingConfigs {
