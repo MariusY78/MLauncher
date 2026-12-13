@@ -41,7 +41,7 @@ final class GameSupport {
                 loader = new ResourcesLoader();
                 loader.addProvider(p);
             }
-            if (!res.getLoaders().contains(loader)) res.addLoaders(loader);
+            res.addLoaders(loader);   // si ya estaba, Android no lo repite
         } catch (Throwable t) {
             Log.e(LoaderFactory.TAG, "recursos de Fortnite", t);
         }
