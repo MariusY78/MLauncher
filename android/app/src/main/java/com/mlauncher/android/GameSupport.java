@@ -41,6 +41,14 @@ final class GameSupport {
             android.content.pm.ApplicationInfo ai = (android.content.pm.ApplicationInfo) aiField.get(loadedApk);
             ai.sourceDir = apk.getPath();
             ai.publicSourceDir = apk.getPath();
+            // getPackageResourcePath()/getPackageCodePath() (los usa el motor para abrir main.obb.png dentro del APK).
+            for (String f : new String[] { "mResDir", "mAppDir" }) {
+                try {
+                    java.lang.reflect.Field field = loadedApk.getClass().getDeclaredField(f);
+                    field.setAccessible(true);
+                    field.set(loadedApk, apk.getPath());
+                } catch (Throwable t) { Log.w(LoaderFactory.TAG, "LoadedApk." + f, t); }
+            }
             Log.i(LoaderFactory.TAG, "sourceDir del juego -> " + apk);
             Resources res = (Resources) loadedApk.getClass().getMethod("getResources").invoke(loadedApk);
             addResources(res);

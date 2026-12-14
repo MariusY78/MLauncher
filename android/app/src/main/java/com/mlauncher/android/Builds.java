@@ -74,7 +74,34 @@ public final class Builds {
             }
             write(stamp, want);
         }
+        placeGameData(c, v, p);
         write(currentFile(dataDir), v);
+    }
+
+    /**
+     * Unreal en Android (bUseExternalFilesDir) busca "../../../FortniteGame/..." en
+     * <externo>/UE4Game/FortniteGame/FortniteGame. Se MUEVE ahí la carpeta FortniteGame de la build elegida (mismo disco:
+     * instantáneo) y la de otra versión que estuviera puesta regresa a su carpeta builds/<versión>.
+     */
+    static void placeGameData(Context c, String v, Progress p) throws IOException {
+        File slot = new File(c.getExternalFilesDir(null), "UE4Game/FortniteGame/FortniteGame");
+        File owner = new File(c.getExternalFilesDir(null), "UE4Game/FortniteGame/version.txt");
+        String placed = read(owner);
+        File mine = new File(externalDir(c, v), "FortniteGame");
+        if (v.equals(placed) && slot.exists()) {
+            if (mine.exists()) p.step("Aviso: hay otra copia de FortniteGame en builds/" + v + "; se usa la que ya está puesta.");
+            return;
+        }
+        if (slot.exists() && placed != null) {
+            File back = new File(externalDir(c, placed), "FortniteGame");
+            if (!back.exists() && !slot.renameTo(back)) throw new IOException("No pude devolver los datos de " + placed);
+        }
+        if (!mine.exists()) throw new IOException("Falta la carpeta FortniteGame de " + v + " (usa ELEGIR CARPETA).");
+        slot.getParentFile().mkdirs();
+        if (slot.exists()) deleteTree(slot);
+        p.step("Poniendo los datos de " + v + " en su lugar...");
+        if (!mine.renameTo(slot)) throw new IOException("No pude mover FortniteGame a " + slot);
+        write(owner, v);
     }
 
     static void copy(InputStream in, OutputStream out) throws IOException {

@@ -95,6 +95,7 @@ public class MainActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
         status.setText(Builds.findSourceApk(this, VERSION) != null ? "APK encontrado." : "Todavía no hay APK en la carpeta.");
+        // (Los datos FortniteGame se mueven a UE4Game/FortniteGame/FortniteGame al pulsar ABRIR.)
     }
 
     private Button button(String text) {
