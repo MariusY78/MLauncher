@@ -70,86 +70,44 @@ public class MainActivity extends Activity {
         String b = base(ip);
         new Thread(() -> {
             try {
-                org.json.JSONObject start = http("POST", b + "/online/discord/start", "{}", null);
+                org.json.JSONObject start = http("POST", b + "/online/discord/start", new org.json.JSONObject().put("host", ip).toString(), null);
                 String state = start.getString("state");
                 String url = start.getString("url");
-                runOnUiThread(() -> showDiscord(b, state, url));
+                runOnUiThread(() -> openDiscord(b, state, url));
             } catch (Exception e) {
                 say("No se pudo iniciar Discord: " + e.getMessage());
             }
         }).start();
     }
 
-    /** Discord en una ventana dentro de la app: su redirect apunta a 127.0.0.1 (la PC), así que se atrapa aquí. */
-    private void showDiscord(String b, String state, String url) {
-        android.webkit.WebView web = new android.webkit.WebView(this);
-        web.getSettings().setJavaScriptEnabled(true);
-        web.getSettings().setDomStorageEnabled(true);
-        // La ventana del diálogo mide 0 de alto si el WebView no tiene tamaño fijo: se le da el 80 % de la pantalla.
-        int h = (int) (getResources().getDisplayMetrics().heightPixels * 0.8f);
-        web.setLayoutParams(new android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, h));
-        web.setMinimumHeight(h);
-        web.setFocusable(true);
-        web.setFocusableInTouchMode(true);
-        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
-        box.addView(web, new android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.MATCH_PARENT, h));
-        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this).setView(box).setNegativeButton("Cancelar", null).create();
-        web.setWebChromeClient(new android.webkit.WebChromeClient());
-        final boolean[] done = { false };
-        web.setWebViewClient(new android.webkit.WebViewClient() {
-            private boolean check(String u) {
-                if (done[0] || u == null || !u.contains("/online/discord/callback")) return false;
-                done[0] = true;
-                dlg.dismiss();
-                finishDiscord(b, state, Uri.parse(u));
-                return true;
-            }
-            @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return check(r.getUrl().toString()); }
-            @Override public void onPageStarted(android.webkit.WebView v, String u, android.graphics.Bitmap f) { if (check(u)) v.stopLoading(); }
-        });
-        web.loadUrl(url);
-        dlg.show();
-        if (dlg.getWindow() != null) {
-            dlg.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-            // Sin esto el teclado no sale al escribir en la página de Discord.
-            dlg.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+    /** Discord se abre en el navegador del celular (con su barra de dirección, como cualquier inicio de sesión).
+     *  Discord regresa a la PC por ZeroTier; mientras, la app pregunta a la PC si ya terminó. */
+    private void openDiscord(String b, String state, String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            say("No hay navegador en el celular para abrir Discord.");
+            return;
         }
-        web.requestFocus();
-        say("Inicia sesión con Discord y pulsa Autorizar.");
+        say("Inicia sesión con Discord en el navegador, pulsa Autorizar y vuelve aquí.");
+        new Thread(() -> pollDiscord(b, state, 180)).start();
     }
 
-    private void finishDiscord(String b, String state, Uri back) {
-        new Thread(() -> {
-            try {
-                String frag = back.getEncodedFragment();
-                if (frag != null && frag.contains("access_token=")) {
-                    Uri f = Uri.parse("x://y?" + frag);
-                    org.json.JSONObject body = new org.json.JSONObject().put("state", state).put("access_token", f.getQueryParameter("access_token"));
-                    http("POST", b + "/online/discord/token", body.toString(), null);
-                } else if (back.getQueryParameter("code") != null) {
-                    // Backend con Client Secret: el código se canjea en la PC.
-                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(b + "/online/discord/callback?code="
-                            + Uri.encode(back.getQueryParameter("code")) + "&state=" + Uri.encode(state)).openConnection();
-                    c.getResponseCode();
-                    c.disconnect();
-                } else {
-                    say("Discord canceló el inicio de sesión.");
-                    return;
-                }
-                for (int i = 0; i < 30; i++) {
-                    org.json.JSONObject p = http("GET", b + "/online/discord/poll?state=" + Uri.encode(state), null, null);
-                    String st = p.optString("status");
-                    if ("waiting".equals(st)) { Thread.sleep(1000); continue; }
-                    if ("ok".equals(st)) { saveSession(p); return; }
-                    if ("needsName".equals(st)) { runOnUiThread(() -> askName(b, p.optString("ticket"), p.optString("suggested"))); return; }
-                    say(p.optString("message", "No se pudo iniciar sesión."));
-                    return;
-                }
-                say("Discord tardó demasiado. Inténtalo otra vez.");
-            } catch (Exception e) {
-                say("No se pudo iniciar sesión: " + e.getMessage());
+    private void pollDiscord(String b, String state, int seconds) {
+        try {
+            for (int i = 0; i < seconds; i++) {
+                org.json.JSONObject p = http("GET", b + "/online/discord/poll?state=" + Uri.encode(state), null, null);
+                String st = p.optString("status");
+                if ("waiting".equals(st)) { Thread.sleep(1000); continue; }
+                if ("ok".equals(st)) { saveSession(p); return; }
+                if ("needsName".equals(st)) { runOnUiThread(() -> askName(b, p.optString("ticket"), p.optString("suggested"))); return; }
+                say(p.optString("message", "No se pudo iniciar sesión."));
+                return;
             }
-        }).start();
+            say("Discord tardó demasiado. Pulsa otra vez ENTRAR CON DISCORD.");
+        } catch (Exception e) {
+            say("No se pudo iniciar sesión: " + e.getMessage());
+        }
     }
 
     private void askName(String b, String ticket, String suggested) {
