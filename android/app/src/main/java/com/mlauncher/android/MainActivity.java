@@ -160,6 +160,10 @@ public class MainActivity extends Activity {
                 Builds.write(Builds.backendFile(data), host.getText().toString().trim());
                 Builds.write(Builds.codeFile(data), code.getText().toString().trim());
                 if (host.getText().toString().trim().isEmpty()) { say("Escribe la IP de ZeroTier de tu PC."); return; }
+                if (host.getText().toString().trim().matches("[0-9a-fA-F]{16}")) {
+                    say("Eso es el ID de la RED de ZeroTier, no la IP de tu PC.\nEn la PC corre VER-IP-ZEROTIER.bat y escribe aquí el número que salga (ej. 172.30.12.34).");
+                    return;
+                }
                 // Antes de abrir: ¿el celular llega al backend de la PC? (si no, el juego da ESP-DIST-001)
                 String err = probeBackend(host.getText().toString().trim());
                 if (err != null) { say(err); return; }
