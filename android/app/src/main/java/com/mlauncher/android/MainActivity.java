@@ -458,6 +458,9 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             sb.append("No se pudo leer: ").append(e);
         }
+        // Archivos pequeños con los que Fortnite anota qué tiene instalado: MLauncher los necesita para no volver a descargar.
+        sb.append("=== ARCHIVOS DE INSTALACION ===\n");
+        dumpTxt(new File(getExternalFilesDir(null), "InstalledBundles"), sb, 0);
         return sb.toString();
     }
 
@@ -495,5 +498,17 @@ public class MainActivity extends Activity {
             sb.append("Sin registro todavía (").append(f.getPath()).append(")");
         }
         status.setText(sb.toString());
+    }
+
+    private static void dumpTxt(File dir, StringBuilder sb, int depth) {
+        File[] kids = dir.listFiles();
+        if (kids == null || depth > 4) return;
+        for (File k : kids) {
+            if (k.isDirectory()) { dumpTxt(k, sb, depth + 1); continue; }
+            String n = k.getName().toLowerCase();
+            if (!(n.endsWith(".txt") || n.endsWith(".json") || n.endsWith(".ini")) || k.length() > 20000) continue;
+            sb.append("--- ").append(k.getAbsolutePath()).append('\n');
+            try { sb.append(new String(java.nio.file.Files.readAllBytes(k.toPath()), "UTF-8")).append('\n'); } catch (Exception e) { sb.append("(no se pudo leer)\n"); }
+        }
     }
 }
