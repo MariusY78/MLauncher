@@ -32,6 +32,29 @@ public class MainActivity extends Activity {
     private TextView status;
     private android.widget.EditText host, code;
 
+    /** null si el backend contesta; si no, un mensaje con la causa más probable. */
+    private String probeBackend(String ip) {
+        String base = ip.startsWith("http") ? ip : "http://" + ip;
+        if (base.indexOf(':', 7) < 0) base += ":3551";
+        try {
+            java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(base + "/lightswitch/api/service/bulk/status?serviceId=Fortnite").openConnection();
+            c.setConnectTimeout(5000);
+            c.setReadTimeout(5000);
+            int code = c.getResponseCode();
+            c.disconnect();
+            if (code == 403) return "Tu PC rechazó al celular (403). Revisa que la IP sea la de ZeroTier.";
+            return null;   // cualquier otra respuesta = el backend está ahí
+        } catch (java.net.SocketTimeoutException e) {
+            return "NO LLEGA A TU PC (" + base + "): tiempo agotado.\n"
+                    + "- ¿ZeroTier está activado en el celular y en la PC?\n"
+                    + "- En la PC abre MLauncher > Amigos > Hospedar una vez (abre el puerto 3551 en el firewall).";
+        } catch (java.net.ConnectException e) {
+            return "Tu PC respondió pero el backend no está corriendo en " + base + ". Abre MLauncher en la PC.";
+        } catch (Exception e) {
+            return "NO LLEGA A TU PC (" + base + "): " + e;
+        }
+    }
+
     private android.widget.EditText field(String hint, String value) {
         android.widget.EditText e = new android.widget.EditText(this);
         e.setHint(hint);
@@ -137,6 +160,10 @@ public class MainActivity extends Activity {
                 Builds.write(Builds.backendFile(data), host.getText().toString().trim());
                 Builds.write(Builds.codeFile(data), code.getText().toString().trim());
                 if (host.getText().toString().trim().isEmpty()) { say("Escribe la IP de ZeroTier de tu PC."); return; }
+                // Antes de abrir: ¿el celular llega al backend de la PC? (si no, el juego da ESP-DIST-001)
+                String err = probeBackend(host.getText().toString().trim());
+                if (err != null) { say(err); return; }
+                say("Conexión con tu PC: OK.");
                 Builds.prepare(this, VERSION, this::say);
                 GameSupport.crashFile(getApplicationInfo().dataDir).delete();   // solo el error de este intento
                 say("Abriendo Fortnite " + VERSION + "...");
