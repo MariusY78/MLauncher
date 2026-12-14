@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:48:27.322Z",
+ "updated": "2026-12-14T05:54:10.602Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -14,8 +14,8 @@
   },
   "mariusy78": {
    "discordId": "",
-   "vbucks": 0,
-   "vbucksStamp": "",
+   "vbucks": 1000,
+   "vbucksStamp": "1797227649441",
    "items": [
     "AthenaCharacter:CID_051_Athena_Commando_M_HolidayElf",
     "AthenaCharacter:CID_050_Athena_Commando_M_HolidayNutcracker",
