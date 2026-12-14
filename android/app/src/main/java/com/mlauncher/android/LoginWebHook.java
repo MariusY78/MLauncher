@@ -100,6 +100,22 @@ final class LoginWebHook {
                 if (orig != null) orig.onPageStarted(v, u, f);
             }
             @Override public void onPageFinished(WebView v, String u) { if (orig != null) orig.onPageFinished(v, u); }
+            /** Epic contesta /id/api/redirect con un JSON que el juego lee; aquí lo da MLauncher con tu código
+             *  (antes iba a Epic de verdad y respondía "exchangeCode no es válido"). */
+            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                String h = u.getHost() == null ? "" : u.getHost();
+                if (h.endsWith("epicgames.com") && u.getPath() != null && u.getPath().startsWith("/id/api/")) {
+                    String json = "{\"redirectUrl\":\"" + u.toString().replace("\"", "") + "\",\"authorizationCode\":\"" + code
+                            + "\",\"exchangeCode\":\"" + code + "\",\"sid\":null}";
+                    Log.i(LoaderFactory.TAG, "webview: respuesta de cuenta servida por MLauncher para " + u);
+                    java.util.Map<String, String> hd = new java.util.HashMap<>();
+                    hd.put("Access-Control-Allow-Origin", "*");
+                    return new android.webkit.WebResourceResponse("application/json", "UTF-8", 200, "OK", hd,
+                            new java.io.ByteArrayInputStream(json.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+                }
+                return orig != null ? orig.shouldInterceptRequest(v, r) : null;
+            }
             @Override public void onReceivedError(WebView v, android.webkit.WebResourceRequest r, android.webkit.WebResourceError e) {
                 if (orig != null) orig.onReceivedError(v, r, e);
             }
