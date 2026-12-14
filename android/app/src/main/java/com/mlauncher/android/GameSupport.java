@@ -110,7 +110,7 @@ final class GameSupport {
             @Override public void onActivityPreCreated(Activity a, Bundle b) { addResources(a.getResources()); }
             @Override public void onActivityCreated(Activity a, Bundle b) {}
             @Override public void onActivityStarted(Activity a) {}
-            @Override public void onActivityResumed(Activity a) {}
+            @Override public void onActivityResumed(Activity a) { LoginWebHook.watch(a); }
             @Override public void onActivityPaused(Activity a) {}
             @Override public void onActivityStopped(Activity a) {}
             @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
