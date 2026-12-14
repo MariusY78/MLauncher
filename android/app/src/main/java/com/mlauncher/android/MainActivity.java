@@ -114,6 +114,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 Builds.prepare(this, VERSION, this::say);
+                GameSupport.crashFile(getApplicationInfo().dataDir).delete();   // solo el error de este intento
                 say("Abriendo Fortnite " + VERSION + "...");
                 Intent i = new Intent();
                 i.setClassName(getPackageName(), "com.epicgames.ue4.GameActivity");
@@ -220,7 +221,8 @@ public class MainActivity extends Activity {
                 String line;
                 while ((line = r.readLine()) != null) {
                     // Sin el ruido de la propia pantalla de MLauncher.
-                    if (line.contains("ViewRootImpl") || line.contains("InputMethod") || line.contains("InsetsController")) continue;
+                    if (line.contains("ViewRootImpl") || line.contains("InputMethod") || line.contains("InsetsController")
+                            || line.contains("VRI[") || line.contains("ImeTracker") || line.contains("ImeFocus") || line.contains("InputTransport")) continue;
                     keep.add(line);
                     if (keep.size() > 400) keep.removeFirst();
                 }

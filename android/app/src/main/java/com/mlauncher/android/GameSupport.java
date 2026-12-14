@@ -19,6 +19,37 @@ final class GameSupport {
     private GameSupport() {}
     private static ResourcesLoader loader;
 
+    /**
+     * Protección de Epic (13 dic 2026): parte del código viene cifrado en los assets del APK y GameApplication lo descifra
+     * en attachBaseContext leyendo AssetManager y ApplicationInfo.sourceDir. Eso pasa ANTES de GameProvider, así que aquí
+     * (justo antes de crear la app de Epic) el LoadedApk del proceso se apunta al APK de Fortnite: sourceDir/publicSourceDir
+     * y los recursos de la app con sus assets. Usa APIs internas de Android (permitidas con targetSdk 28).
+     */
+    static void disguiseAsFortnite() {
+        try {
+            File apk = Builds.apk(new File(LoaderFactory.dataDir), LoaderFactory.build);
+            Class<?> atClass = Class.forName("android.app.ActivityThread");
+            Object at = atClass.getMethod("currentActivityThread").invoke(null);
+            java.lang.reflect.Field bound = atClass.getDeclaredField("mBoundApplication");
+            bound.setAccessible(true);
+            Object data = bound.get(at);
+            java.lang.reflect.Field infoField = data.getClass().getDeclaredField("info");
+            infoField.setAccessible(true);
+            Object loadedApk = infoField.get(data);
+            java.lang.reflect.Field aiField = loadedApk.getClass().getDeclaredField("mApplicationInfo");
+            aiField.setAccessible(true);
+            android.content.pm.ApplicationInfo ai = (android.content.pm.ApplicationInfo) aiField.get(loadedApk);
+            ai.sourceDir = apk.getPath();
+            ai.publicSourceDir = apk.getPath();
+            Log.i(LoaderFactory.TAG, "sourceDir del juego -> " + apk);
+            Resources res = (Resources) loadedApk.getClass().getMethod("getResources").invoke(loadedApk);
+            addResources(res);
+            Log.i(LoaderFactory.TAG, "assets de Fortnite listos antes de GameApplication");
+        } catch (Throwable t) {
+            Log.e(LoaderFactory.TAG, "disguiseAsFortnite", t);
+        }
+    }
+
     /** Archivo con el último error de Java del juego (lo lee MLauncher en VER REGISTRO). */
     static File crashFile(String dataDir) { return new File(dataDir, "files/ultimo-error.txt"); }
 
@@ -47,7 +78,7 @@ final class GameSupport {
     static synchronized void addResources(Resources res) {
         try {
             if (loader == null) {
-                File apk = Builds.apk(new File(GameProvider.dataDir), LoaderFactory.build);
+                File apk = Builds.apk(new File(LoaderFactory.dataDir), LoaderFactory.build);
                 ResourcesProvider p = ResourcesProvider.loadFromApk(ParcelFileDescriptor.open(apk, ParcelFileDescriptor.MODE_READ_ONLY));
                 loader = new ResourcesLoader();
                 loader.addProvider(p);

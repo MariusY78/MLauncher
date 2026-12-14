@@ -43,6 +43,7 @@ public class LoaderFactory extends AppComponentFactory {
     public Application instantiateApplication(ClassLoader cl, String className)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
         if (game != null) {
+            GameSupport.disguiseAsFortnite();   // antes de que Epic descifre sus clases (attachBaseContext)
             Application app = super.instantiateApplication(cl, "com.epicgames.ue4.GameApplication");
             GameSupport.onApplication(app);
             return app;
