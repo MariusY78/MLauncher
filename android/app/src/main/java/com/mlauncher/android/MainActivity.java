@@ -30,6 +30,18 @@ public class MainActivity extends Activity {
     static final String VERSION = "10.30";
     static final int PICK_FOLDER = 1030;
     private TextView status;
+    private android.widget.EditText host, code;
+
+    private android.widget.EditText field(String hint, String value) {
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setHint(hint);
+        e.setText(value);
+        e.setSingleLine(true);
+        e.setTextColor(Color.WHITE);
+        e.setHintTextColor(Color.rgb(120, 120, 120));
+        e.setTextSize(15);
+        return e;
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -63,6 +75,13 @@ public class MainActivity extends Activity {
                 + "3. Pulsa ABRIR " + VERSION + ".\n"
                 + "4. Pase lo que pase, regresa aquí y pulsa VER REGISTRO.");
         root.addView(help);
+
+        // Servidor del anfitrión (tu PC por ZeroTier) y código de inicio de sesión (prueba).
+        File data = new File(getApplicationInfo().dataDir);
+        host = field("IP de ZeroTier de la PC anfitriona (ej. 172.30.12.34)", Builds.readText(Builds.backendFile(data)));
+        root.addView(host);
+        code = field("Código de inicio de sesión (opcional)", "");
+        root.addView(code);
 
         Button pick = button("ELEGIR CARPETA");
         pick.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_FOLDER));
@@ -114,6 +133,10 @@ public class MainActivity extends Activity {
     private void openGame() {
         new Thread(() -> {
             try {
+                File data = new File(getApplicationInfo().dataDir);
+                Builds.write(Builds.backendFile(data), host.getText().toString().trim());
+                Builds.write(Builds.codeFile(data), code.getText().toString().trim());
+                if (host.getText().toString().trim().isEmpty()) { say("Escribe la IP de ZeroTier de tu PC."); return; }
                 Builds.prepare(this, VERSION, this::say);
                 GameSupport.crashFile(getApplicationInfo().dataDir).delete();   // solo el error de este intento
                 say("Abriendo Fortnite " + VERSION + "...");

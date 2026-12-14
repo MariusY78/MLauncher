@@ -24,6 +24,14 @@ public final class Builds {
     public static File apk(File dataDir, String v) { return new File(internalDir(dataDir, v), "game.apk"); }
     public static File libDir(File dataDir, String v) { return new File(internalDir(dataDir, v), "lib"); }
     public static File currentFile(File dataDir) { return new File(dataDir, "files/current-build.txt"); }
+    /** "0xRANURA 0xCONT" del parche de curl (ElfPatch) para libmlauncher.so. */
+    public static File hookFile(File dataDir, String v) { return new File(internalDir(dataDir, v), "hook.txt"); }
+    /** Línea de comandos que MLauncher le da al juego (en lugar del UE4CommandLine.txt del APK). */
+    public static File commandLineFile(File dataDir, String v) { return new File(internalDir(dataDir, v), "UE4CommandLine.txt"); }
+    /** Servidor del anfitrión (IP de ZeroTier:puerto) y código de inicio de sesión, que se escriben en MainActivity. */
+    public static File backendFile(File dataDir) { return new File(dataDir, "files/backend.txt"); }
+    public static File codeFile(File dataDir) { return new File(dataDir, "files/exchange-code.txt"); }
+    public static String readText(File f) { String s = read(f); return s == null ? "" : s.trim(); }
 
     public static String current(File dataDir) {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(currentFile(dataDir)), StandardCharsets.UTF_8))) {
@@ -74,6 +82,26 @@ public final class Builds {
             }
             write(stamp, want);
         }
+        // Redirección: parche de curl_easy_setopt en NUESTRA copia de libUE4.so (una vez por build).
+        File ue4 = new File(libDir(dataDir, v), "libUE4.so");
+        File hook = hookFile(dataDir, v);
+        if (!hook.exists()) {
+            ue4.setWritable(true);
+            try {
+                long[] r = ElfPatch.patch(ue4);
+                write(hook, "0x" + Long.toHexString(r[0]) + " 0x" + Long.toHexString(r[1]));
+                p.step("libUE4.so lista para tu servidor.");
+            } catch (IOException e) {
+                p.step("Aviso: sin redirección (" + e.getMessage() + ")");
+            } finally {
+                ue4.setReadOnly();
+            }
+        }
+        // Línea de comandos del juego.
+        String code = readText(codeFile(dataDir));
+        String cmd = "../../../FortniteGame/FortniteGame.uproject -epicapp=Fortnite -epicenv=Prod -epiclocale=es-419 -skippatchcheck";
+        if (!code.isEmpty()) cmd += " -AUTH_LOGIN=unused -AUTH_PASSWORD=" + code + " -AUTH_TYPE=exchangecode";
+        write(commandLineFile(dataDir, v), cmd);
         placeGameData(c, v, p);
         write(currentFile(dataDir), v);
     }

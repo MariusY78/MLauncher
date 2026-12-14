@@ -52,11 +52,47 @@ final class GameSupport {
             Log.i(LoaderFactory.TAG, "sourceDir del juego -> " + apk);
             Resources res = (Resources) loadedApk.getClass().getMethod("getResources").invoke(loadedApk);
             addResources(res);
+            loadRedirect();
             Log.i(LoaderFactory.TAG, "assets de Fortnite listos antes de GameApplication");
         } catch (Throwable t) {
             Log.e(LoaderFactory.TAG, "disguiseAsFortnite", t);
         }
     }
+
+    /** Carga libmlauncher.so (redirige curl al servidor del anfitrión) antes de que el juego cargue libUE4.so. */
+    static void loadRedirect() {
+        try {
+            File data = new File(LoaderFactory.dataDir);
+            String backend = Builds.readText(Builds.backendFile(data));
+            if (!backend.isEmpty() && !backend.startsWith("http")) backend = "http://" + backend;
+            if (!backend.isEmpty() && backend.indexOf(':', 7) < 0) backend += ":3551";
+            String[] hook = Builds.readText(Builds.hookFile(data, LoaderFactory.build)).split(" ");
+            android.system.Os.setenv("MLAUNCHER_BACKEND", backend, true);
+            if (hook.length == 2) {
+                android.system.Os.setenv("MLAUNCHER_SLOT", hook[0], true);
+                android.system.Os.setenv("MLAUNCHER_CONT", hook[1], true);
+            }
+            System.loadLibrary("mlauncher");
+            Log.i(LoaderFactory.TAG, "redirección a " + backend + " (parche " + String.join(" ", hook) + ")");
+        } catch (Throwable t) {
+            Log.e(LoaderFactory.TAG, "libmlauncher", t);
+        }
+    }
+
+    /** UE4CommandLine.txt lo da MLauncher (assets que tapan los del APK de Fortnite). */
+    static final class CommandLineAssets extends android.content.res.loader.AssetsProvider {
+        @Override
+        public android.content.res.AssetFileDescriptor loadAssetFd(String path, int accessMode) {
+            if (!path.endsWith("UE4CommandLine.txt")) return null;
+            try {
+                File f = Builds.commandLineFile(new File(LoaderFactory.dataDir), LoaderFactory.build);
+                return new android.content.res.AssetFileDescriptor(ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY), 0, f.length());
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+    }
+    private static ResourcesLoader commandLine;
 
     /** Archivo con el último error de Java del juego (lo lee MLauncher en VER REGISTRO). */
     static File crashFile(String dataDir) { return new File(dataDir, "files/ultimo-error.txt"); }
@@ -92,6 +128,11 @@ final class GameSupport {
                 loader.addProvider(p);
             }
             res.addLoaders(loader);   // si ya estaba, Android no lo repite
+            if (commandLine == null) {
+                commandLine = new ResourcesLoader();
+                commandLine.addProvider(ResourcesProvider.empty(new CommandLineAssets()));
+            }
+            res.addLoaders(commandLine);   // después = tiene prioridad sobre el APK
         } catch (Throwable t) {
             Log.e(LoaderFactory.TAG, "recursos de Fortnite", t);
         }
