@@ -430,7 +430,7 @@ public class MainActivity extends Activity {
                 String l = line.toLowerCase();
                 if (l.contains("error") || l.contains("warning") || l.contains("install") || l.contains("patch") || l.contains("chunk")
                         || l.contains("manifest") || l.contains("restart") || l.contains("exit") || l.contains("pak") || l.contains("login")
-                        || l.contains("http") || l.contains("fatal") || l.contains("delet")) {
+                        || l.contains("http") || l.contains("fatal") || l.contains("delet") || l.contains("command line") || l.contains("auth")) {
                     keep.add(line);
                     if (keep.size() > 250) keep.removeFirst();
                 }

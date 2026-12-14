@@ -130,7 +130,18 @@ final class GameSupport {
             res.addLoaders(loader);   // si ya estaba, Android no lo repite
             if (commandLine == null) {
                 commandLine = new ResourcesLoader();
-                commandLine.addProvider(ResourcesProvider.empty(new CommandLineAssets()));
+                // El juego lee UE4CommandLine.txt desde código nativo (AAssetManager), que no ve los AssetsProvider de Java.
+                // Por eso se da como una carpeta real con assets/UE4CommandLine.txt, que Android sí monta en nativo.
+                File src = Builds.commandLineFile(new File(LoaderFactory.dataDir), LoaderFactory.build);
+                File dir = new File(src.getParentFile(), "cmdline");
+                File assets = new File(dir, "assets");
+                assets.mkdirs();
+                File dst = new File(assets, "UE4CommandLine.txt");
+                try (java.io.FileInputStream in = new java.io.FileInputStream(src); java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                    byte[] buf = new byte[8192]; int n; while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                Log.i(LoaderFactory.TAG, "linea de comandos: " + (src.length() > 0 ? "lista" : "vacia") + (new String(java.nio.file.Files.readAllBytes(src.toPath())).contains("AUTH_TYPE") ? " con codigo de cuenta" : " SIN codigo de cuenta"));
+                commandLine.addProvider(ResourcesProvider.loadFromDirectory(dir.getAbsolutePath(), new CommandLineAssets()));
             }
             res.addLoaders(commandLine);   // después = tiene prioridad sobre el APK
         } catch (Throwable t) {
