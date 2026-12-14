@@ -47,11 +47,11 @@
             <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectVersion" android:value="1.0.0" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.DepthBufferPreference" android:value="0" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.bPackageDataInsideApk" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bVerifyOBBOnStartUp" android:value="false" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bVerifyOBBOnStartUp" android:value="true" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.bShouldHideUI" android:value="true" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectName" android:value="FortniteGame" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.AppType" android:value="Client" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bHasOBBFiles" android:value="false" />
+            <meta-data android:name="com.epicgames.ue4.GameActivity.bHasOBBFiles" android:value="true" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.BuildConfiguration" android:value="Shipping" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.CookedFlavors" android:value="ASTC" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.bValidateTextureFormats" android:value="true" />
@@ -62,6 +62,15 @@
             <meta-data android:name="com.epicgames.ue4.GameActivity.bSupportsVulkan" android:value="true" />
             <meta-data android:name="com.epicgames.ue4.GameActivity.StartupPermissions" android:value="" />
         </activity>
+        <!-- Descargador de datos de Epic (DownloaderActivity, ofuscada como dddddd.ttttdt en la 10.30). Declarada para que,
+             si el juego cree que le faltan archivos, se vea su pantalla en lugar de cerrarse. -->
+        <activity
+            android:name="dddddd.ttttdt"
+            android:process=":game"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
         <!-- Solo en el proceso :game: agrega los recursos de Fortnite antes de que arranque la app de Epic. -->
         <provider
             android:name="com.mlauncher.android.GameProvider"
