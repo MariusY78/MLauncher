@@ -123,6 +123,15 @@ public class MainActivity extends Activity {
             String text = collectLog();
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("text/plain");
+            // Lo de Android (largo, poco útil) va primero y recortado; lo importante (carpeta, Unreal, red) completo al final.
+            int cut = text.indexOf("=== REGISTRO DE ANDROID");
+            if (cut > 0) {
+                String android = text.substring(cut);
+                if (android.length() > 15000) android = android.substring(android.length() - 15000);
+                String rest = text.substring(0, cut);
+                if (rest.length() > 45000) rest = rest.substring(rest.length() - 45000);
+                text = android + "\n\n" + rest;
+            }
             send.putExtra(Intent.EXTRA_TEXT, text.length() > 60000 ? text.substring(text.length() - 60000) : text);
             startActivity(Intent.createChooser(send, "Compartir registro"));
         });
@@ -282,7 +291,7 @@ public class MainActivity extends Activity {
                         || l.contains("logfort") || l.contains("mcp") || l.contains("error") || l.contains("fatal")
                         || l.contains("lightswitch") || l.contains("waitingroom") || l.contains("account")) {
                     net.add(line);
-                    if (net.size() > 350) net.removeFirst();
+                    if (net.size() > 60) net.removeFirst();
                 }
             }
             for (String l : net) sb.append(l).append('\n');
@@ -306,7 +315,7 @@ public class MainActivity extends Activity {
                         || l.contains("manifest") || l.contains("restart") || l.contains("exit") || l.contains("pak") || l.contains("login")
                         || l.contains("http") || l.contains("fatal") || l.contains("delet")) {
                     keep.add(line);
-                    if (keep.size() > 300) keep.removeFirst();
+                    if (keep.size() > 250) keep.removeFirst();
                 }
             }
             for (String l : keep) sb.append(l).append('\n');
