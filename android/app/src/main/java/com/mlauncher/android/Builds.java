@@ -117,17 +117,55 @@ public final class Builds {
         File owner = new File(c.getFilesDir(), "datos-puestos.txt");
         File check = new File(root, "Startup/FortniteGame/Content/Paks/pakchunk0-Android_ASTCClient.pak");
         File mine = new File(externalDir(c, v), "FortniteGame");
-        if (v.equals(read(owner)) && check.exists() && !mine.exists()) return;
+        if (v.equals(read(owner)) && check.exists() && !mine.exists()) { markInstalled(c, v, root); return; }
         if (!mine.exists()) {
-            if (check.exists()) { write(owner, v); return; }
+            if (check.exists()) { markInstalled(c, v, root); write(owner, v); return; }
             throw new IOException("Falta la carpeta FortniteGame de " + v + " (usa ELEGIR CARPETA).");
         }
         p.step("Acomodando los datos de " + v + " como los pide Fortnite...");
         int[] n = { 0 };
         placeTree(mine, mine, root, n);
         deleteTree(mine);
+        deleteTree(new File(c.getExternalFilesDir(null), "ChunkDownload"));   // descargas a medias de Fortnite: ya no hacen falta
+        markInstalled(c, v, root);
         write(owner, v);
         p.step("Datos de " + v + " listos (" + n[0] + " archivos).");
+    }
+
+    static final String[] BUNDLES = { "Startup", "StartupOptional", "KairosCapture", "KairosCaptureOptional",
+            "FortniteCampaign", "FortniteCampaignOptional", "FortniteBROptional", "FortniteBR" };
+
+    /** Escribe InstalledBundles/ManifestArchive.txt como lo hace Fortnite al terminar de instalar: así el juego
+     *  da por instalados los datos copiados y no los borra ni vuelve a descargarlos. */
+    static void markInstalled(Context c, String v, File root) {
+        try {
+            String manifest = null;
+            try (ZipFile z = new ZipFile(apk(c.getFilesDir().getParentFile(), v))) {
+                ZipEntry e = z.getEntry("assets/cloudcontent.json");
+                if (e != null) {
+                    String json = new String(readAll(z.getInputStream(e)), StandardCharsets.UTF_8);
+                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("([A-Za-z0-9_]+\\.manifest)").matcher(json);
+                    if (m.find()) manifest = m.group(1);
+                }
+            }
+            if (manifest == null) return;
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy.MM.dd-HH.mm.ss", java.util.Locale.US);
+            f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            String now = f.format(new java.util.Date());
+            StringBuilder sb = new StringBuilder();
+            for (String b : BUNDLES) sb.append(b).append(", ").append(manifest).append(", ").append(now).append(", \r\n");
+            root.mkdirs();
+            write(new File(root, "ManifestArchive.txt"), sb.toString());
+        } catch (Exception ignored) {}
+    }
+
+    private static byte[] readAll(InputStream in) throws IOException {
+        try (InputStream i = in) {
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192]; int n;
+            while ((n = i.read(buf)) > 0) o.write(buf, 0, n);
+            return o.toByteArray();
+        }
     }
 
     private static void placeTree(File base, File f, File root, int[] n) throws IOException {
