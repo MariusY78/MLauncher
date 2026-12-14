@@ -113,9 +113,11 @@ public final class Builds {
      */
     static void placeGameData(Context c, String v, Progress p) throws IOException {
         File slot = new File(c.getExternalFilesDir(null), "UE4Game/FortniteGame/FortniteGame");
-        File owner = new File(c.getExternalFilesDir(null), "UE4Game/FortniteGame/version.txt");
+        // Fuera de la carpeta del juego: el instalador de Epic borra lo que no es suyo dentro de UE4Game/FortniteGame.
+        File owner = new File(c.getFilesDir(), "datos-puestos.txt");
         String placed = read(owner);
         File mine = new File(externalDir(c, v), "FortniteGame");
+        if (placed == null && slot.exists()) placed = v;   // instalaciones de antes de este cambio
         if (v.equals(placed) && slot.exists()) {
             if (mine.exists()) p.step("Aviso: hay otra copia de FortniteGame en builds/" + v + "; se usa la que ya está puesta.");
             return;

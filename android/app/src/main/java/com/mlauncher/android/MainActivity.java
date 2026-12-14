@@ -290,6 +290,30 @@ public class MainActivity extends Activity {
             sb.append("No hay registro del juego: ").append(e).append('\n');
         }
         sb.append('\n');
+        // Qué hay en la carpeta del juego y qué dice el registro PROPIO de Unreal (instalador, errores, reinicios).
+        File ue = new File(getExternalFilesDir(null), "UE4Game");
+        sb.append("=== CARPETA UE4Game ===\n");
+        listTree(ue, "", 0, sb, new int[] { 0 });
+        sb.append('\n');
+        File ulog = new File(ue, "FortniteGame/FortniteGame/Saved/Logs/FortniteGame.log");
+        sb.append("=== REGISTRO DE UNREAL (" + ulog.length() / 1024 + " KB) ===\n");
+        try (BufferedReader r = new BufferedReader(new FileReader(ulog))) {
+            java.util.ArrayDeque<String> keep = new java.util.ArrayDeque<>();
+            String line;
+            while ((line = r.readLine()) != null) {
+                String l = line.toLowerCase();
+                if (l.contains("error") || l.contains("warning") || l.contains("install") || l.contains("patch") || l.contains("chunk")
+                        || l.contains("manifest") || l.contains("restart") || l.contains("exit") || l.contains("pak") || l.contains("login")
+                        || l.contains("http") || l.contains("fatal") || l.contains("delet")) {
+                    keep.add(line);
+                    if (keep.size() > 300) keep.removeFirst();
+                }
+            }
+            for (String l : keep) sb.append(l).append('\n');
+        } catch (Exception e) {
+            sb.append("No hay: ").append(e).append('\n');
+        }
+        sb.append('\n');
         sb.append("=== REGISTRO DE ANDROID (ultimas lineas) ===\n");
         try {
             Process p = Runtime.getRuntime().exec(new String[] { "logcat", "-d", "-v", "threadtime", "-t", "20000" });
@@ -309,6 +333,19 @@ public class MainActivity extends Activity {
             sb.append("No se pudo leer: ").append(e);
         }
         return sb.toString();
+    }
+
+    private static void listTree(File f, String pad, int depth, StringBuilder sb, int[] count) {
+        if (count[0]++ > 150) return;
+        if (!f.exists()) { sb.append(pad).append(f.getName()).append("  (NO EXISTE)\n"); return; }
+        if (f.isFile()) { sb.append(pad).append(f.getName()).append("  ").append(f.length() >> 20).append(" MB\n"); return; }
+        File[] kids = f.listFiles();
+        long total = 0;
+        if (kids != null) for (File k : kids) if (k.isFile()) total += k.length();
+        sb.append(pad).append(f.getName()).append("/  (").append(kids == null ? 0 : kids.length).append(" cosas, ")
+                .append(total >> 20).append(" MB aquí)\n");
+        if (kids == null || depth >= 5) return;
+        for (File k : kids) if (k.isDirectory() || kids.length <= 30) listTree(k, pad + "  ", depth + 1, sb, count);
     }
 
     private void showLog() {
