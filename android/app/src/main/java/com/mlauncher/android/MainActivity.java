@@ -237,15 +237,37 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) {}
             sb.append('\n');
         }
+        // Lo importante del juego: redirección, HTTP, inicio de sesión (sin el spam de Crashlytics).
+        sb.append("=== JUEGO: RED E INICIO DE SESION ===\n");
+        File game = new File(Builds.externalDir(this, VERSION), "registro-juego.txt");
+        try (BufferedReader r = new BufferedReader(new FileReader(game))) {
+            java.util.ArrayDeque<String> net = new java.util.ArrayDeque<>();
+            String line;
+            while ((line = r.readLine()) != null) {
+                if (line.contains("Crashlytics")) continue;
+                String l = line.toLowerCase();
+                if (l.contains("mlauncher") || l.contains("loghttp") || l.contains("logonline") || l.contains("http")
+                        || l.contains("curl") || l.contains("auth") || l.contains("login") || l.contains("esp-dist")
+                        || l.contains("logfort") || l.contains("mcp") || l.contains("error") || l.contains("fatal")
+                        || l.contains("lightswitch") || l.contains("waitingroom") || l.contains("account")) {
+                    net.add(line);
+                    if (net.size() > 350) net.removeFirst();
+                }
+            }
+            for (String l : net) sb.append(l).append('\n');
+        } catch (Exception e) {
+            sb.append("No hay registro del juego: ").append(e).append('\n');
+        }
+        sb.append('\n');
         sb.append("=== REGISTRO DE ANDROID (ultimas lineas) ===\n");
         try {
-            Process p = Runtime.getRuntime().exec(new String[] { "logcat", "-d", "-v", "threadtime", "-t", "600" });
+            Process p = Runtime.getRuntime().exec(new String[] { "logcat", "-d", "-v", "threadtime", "-t", "20000" });
             java.util.ArrayDeque<String> keep = new java.util.ArrayDeque<>();
             try (BufferedReader r = new BufferedReader(new java.io.InputStreamReader(p.getInputStream()))) {
                 String line;
                 while ((line = r.readLine()) != null) {
                     // Sin el ruido de la propia pantalla de MLauncher.
-                    if (line.contains("ViewRootImpl") || line.contains("InputMethod") || line.contains("InsetsController")
+                    if (line.contains("Crashlytics") || line.contains("ViewRootImpl") || line.contains("InputMethod") || line.contains("InsetsController")
                             || line.contains("VRI[") || line.contains("ImeTracker") || line.contains("ImeFocus") || line.contains("InputTransport")) continue;
                     keep.add(line);
                     if (keep.size() > 400) keep.removeFirst();
