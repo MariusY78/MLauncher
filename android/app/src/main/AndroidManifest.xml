@@ -22,6 +22,31 @@
         android:requestLegacyExternalStorage="true"
         android:largeHeap="true">
 
+
+        <!-- Opciones de Epic: GameActivity las lee de la APLICACIÓN (getApplicationInfo().metaData), no de la actividad. -->
+        <meta-data android:name="com.epicgames.ue4.GameActivity.EngineVersion" android:value="4.23.0" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.EngineBranch" android:value="++Fortnite+Release-10.30" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectVersion" android:value="1.0.0" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.DepthBufferPreference" android:value="0" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bPackageDataInsideApk" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bVerifyOBBOnStartUp" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bShouldHideUI" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectName" android:value="FortniteGame" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.AppType" android:value="Client" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bHasOBBFiles" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.BuildConfiguration" android:value="Shipping" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.CookedFlavors" android:value="ASTC" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bValidateTextureFormats" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bUseExternalFilesDir" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bPublicLogFiles" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bUseDisplayCutout" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bAllowIMU" android:value="false" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.bSupportsVulkan" android:value="true" />
+        <meta-data android:name="com.epicgames.ue4.GameActivity.StartupPermissions" android:value="" />
+        <meta-data android:name="com.epicgames.portal.epicBuildVersion" android:value="++Fortnite+Release-10.30-CL-8569414-Shipping-Android" />
+        <meta-data android:name="CHANNEL" android:value="FN_Live" />
+        <meta-data android:name="android.max_aspect" android:value="2.9" />
+
         <activity
             android:name="com.mlauncher.android.MainActivity"
             android:exported="true"
@@ -36,37 +61,21 @@
         <activity
             android:name="com.epicgames.ue4.GameActivity"
             android:process=":game"
+            android:label="Fortnite 10.30"
+            android:taskAffinity="com.mlauncher.android.game"
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
             <meta-data android:name="android.app.lib_name" android:value="UE4" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.EngineVersion" android:value="4.23.0" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.EngineBranch" android:value="++Fortnite+Release-10.30" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectVersion" android:value="1.0.0" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.DepthBufferPreference" android:value="0" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bPackageDataInsideApk" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bVerifyOBBOnStartUp" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bShouldHideUI" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.ProjectName" android:value="FortniteGame" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.AppType" android:value="Client" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bHasOBBFiles" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.BuildConfiguration" android:value="Shipping" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.CookedFlavors" android:value="ASTC" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bValidateTextureFormats" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bUseExternalFilesDir" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bPublicLogFiles" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bUseDisplayCutout" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bAllowIMU" android:value="false" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.bSupportsVulkan" android:value="true" />
-            <meta-data android:name="com.epicgames.ue4.GameActivity.StartupPermissions" android:value="" />
         </activity>
         <!-- Descargador de datos de Epic (DownloaderActivity, ofuscada como dddddd.ttttdt en la 10.30). Declarada para que,
              si el juego cree que le faltan archivos, se vea su pantalla en lugar de cerrarse. -->
         <activity
             android:name="dddddd.ttttdt"
             android:process=":game"
+            android:taskAffinity="com.mlauncher.android.game"
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
