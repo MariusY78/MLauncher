@@ -80,7 +80,7 @@ final class GameSupport {
     }
 
     /** UE4CommandLine.txt lo da MLauncher (assets que tapan los del APK de Fortnite). */
-    static final class CommandLineAssets extends android.content.res.loader.AssetsProvider {
+    static final class CommandLineAssets implements android.content.res.loader.AssetsProvider {
         @Override
         public android.content.res.AssetFileDescriptor loadAssetFd(String path, int accessMode) {
             if (!path.endsWith("UE4CommandLine.txt")) return null;
