@@ -282,6 +282,11 @@ public class MainActivity extends Activity {
                         return;
                     }
                 }
+                if (manual.isEmpty()) {
+                    // Sin cuenta el juego cae en la pantalla de Epic: no se abre hasta entrar con Discord.
+                    say("Primero pulsa ENTRAR CON DISCORD. Sin tu cuenta, Fortnite muestra la pantalla de Epic.");
+                    return;
+                }
                 Builds.write(Builds.codeFile(data), manual);
                 if (host.getText().toString().trim().isEmpty()) { say("Escribe la IP de ZeroTier de tu PC."); return; }
                 if (host.getText().toString().trim().matches("[0-9a-fA-F]{16}")) {
