@@ -19,7 +19,18 @@ final class GameSupport {
     private GameSupport() {}
     private static ResourcesLoader loader;
 
+    /** Archivo con el último error de Java del juego (lo lee MLauncher en VER REGISTRO). */
+    static File crashFile(String dataDir) { return new File(dataDir, "files/ultimo-error.txt"); }
+
     static void onApplication(Application app) {
+        final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
+            try (java.io.PrintWriter w = new java.io.PrintWriter(new java.io.FileWriter(crashFile(LoaderFactory.dataDir)))) {
+                w.println("Hilo: " + thread.getName());
+                error.printStackTrace(w);
+            } catch (Throwable ignored) {}
+            if (previous != null) previous.uncaughtException(thread, error);
+        });
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityPreCreated(Activity a, Bundle b) { addResources(a.getResources()); }
             @Override public void onActivityCreated(Activity a, Bundle b) {}

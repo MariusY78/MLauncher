@@ -76,6 +76,16 @@ public class MainActivity extends Activity {
         log.setOnClickListener(v -> showLog());
         root.addView(log);
 
+        Button share = button("COMPARTIR REGISTRO");
+        share.setOnClickListener(v -> {
+            String text = collectLog();
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            send.putExtra(Intent.EXTRA_TEXT, text.length() > 60000 ? text.substring(text.length() - 60000) : text);
+            startActivity(Intent.createChooser(send, "Compartir registro"));
+        });
+        root.addView(share);
+
         status = new TextView(this);
         status.setTextColor(Color.rgb(255, 213, 79));
         status.setTextSize(13);
@@ -190,7 +200,47 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Último error de Java del juego + registro de Android de esta app (los dos procesos son del mismo usuario). */
+    private String collectLog() {
+        StringBuilder sb = new StringBuilder();
+        File crash = GameSupport.crashFile(getApplicationInfo().dataDir);
+        if (crash.exists()) {
+            sb.append("=== ULTIMO ERROR DE JAVA ===\n");
+            try (BufferedReader r = new BufferedReader(new FileReader(crash))) {
+                String line; int n = 0;
+                while ((line = r.readLine()) != null && n++ < 60) sb.append(line).append('\n');
+            } catch (Exception ignored) {}
+            sb.append('\n');
+        }
+        sb.append("=== REGISTRO DE ANDROID (ultimas lineas) ===\n");
+        try {
+            Process p = Runtime.getRuntime().exec(new String[] { "logcat", "-d", "-v", "threadtime", "-t", "600" });
+            java.util.ArrayDeque<String> keep = new java.util.ArrayDeque<>();
+            try (BufferedReader r = new BufferedReader(new java.io.InputStreamReader(p.getInputStream()))) {
+                String line;
+                while ((line = r.readLine()) != null) {
+                    // Sin el ruido de la propia pantalla de MLauncher.
+                    if (line.contains("ViewRootImpl") || line.contains("InputMethod") || line.contains("InsetsController")) continue;
+                    keep.add(line);
+                    if (keep.size() > 400) keep.removeFirst();
+                }
+            }
+            for (String l : keep) sb.append(l).append('\n');
+        } catch (Exception e) {
+            sb.append("No se pudo leer: ").append(e);
+        }
+        return sb.toString();
+    }
+
     private void showLog() {
+        String text = collectLog();
+        String[] lines = text.split("\n");
+        StringBuilder tail = new StringBuilder();
+        for (int i = Math.max(0, lines.length - 150); i < lines.length; i++) tail.append(lines[i]).append('\n');
+        status.setText(tail.toString());
+    }
+
+    private void showOldLog() {
         File f = new File(Builds.externalDir(this, VERSION), "registro-juego.txt");
         StringBuilder sb = new StringBuilder();
         try (BufferedReader r = new BufferedReader(new FileReader(f))) {

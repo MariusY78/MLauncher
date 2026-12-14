@@ -18,6 +18,7 @@ public class LoaderFactory extends AppComponentFactory {
     static final String TAG = "MLauncher";
     static ClassLoader game;
     static String build;
+    static String dataDir;
 
     static boolean isGameProcess() {
         String name = Application.getProcessName();
@@ -27,6 +28,7 @@ public class LoaderFactory extends AppComponentFactory {
     @Override
     public ClassLoader instantiateClassLoader(ClassLoader cl, ApplicationInfo ai) {
         if (!isGameProcess()) return cl;
+        LoaderFactory.dataDir = ai.dataDir;
         File dataDir = new File(ai.dataDir);
         build = Builds.current(dataDir);
         if (build == null) { Log.e(TAG, "no hay build elegida"); return cl; }
