@@ -85,7 +85,16 @@ public class MainActivity extends Activity {
         android.webkit.WebView web = new android.webkit.WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
-        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this).setView(web).setNegativeButton("Cancelar", null).create();
+        // La ventana del diálogo mide 0 de alto si el WebView no tiene tamaño fijo: se le da el 80 % de la pantalla.
+        int h = (int) (getResources().getDisplayMetrics().heightPixels * 0.8f);
+        web.setLayoutParams(new android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, h));
+        web.setMinimumHeight(h);
+        web.setFocusable(true);
+        web.setFocusableInTouchMode(true);
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        box.addView(web, new android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.MATCH_PARENT, h));
+        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this).setView(box).setNegativeButton("Cancelar", null).create();
+        web.setWebChromeClient(new android.webkit.WebChromeClient());
         final boolean[] done = { false };
         web.setWebViewClient(new android.webkit.WebViewClient() {
             private boolean check(String u) {
@@ -100,6 +109,12 @@ public class MainActivity extends Activity {
         });
         web.loadUrl(url);
         dlg.show();
+        if (dlg.getWindow() != null) {
+            dlg.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            // Sin esto el teclado no sale al escribir en la página de Discord.
+            dlg.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        }
+        web.requestFocus();
         say("Inicia sesión con Discord y pulsa Autorizar.");
     }
 
