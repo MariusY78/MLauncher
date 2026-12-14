@@ -32,6 +32,129 @@ public class MainActivity extends Activity {
     private TextView status;
     private android.widget.EditText host, code;
 
+    // ---------- Cuenta: Discord -> backend del anfitrión (Mongo) ----------
+    private File sessionFile() { return new File(getFilesDir(), "sesion.txt"); }   // "token nombre"
+
+    private static String base(String ip) {
+        String b = ip.startsWith("http") ? ip : "http://" + ip;
+        return b.indexOf(':', 7) < 0 ? b + ":3551" : b;
+    }
+
+    /** Petición JSON al backend; lanza IOException con el "message" del backend si falla. */
+    private static org.json.JSONObject http(String method, String url, String body, String bearer) throws Exception {
+        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+        c.setConnectTimeout(8000);
+        c.setReadTimeout(15000);
+        c.setRequestMethod(method);
+        if (bearer != null) c.setRequestProperty("Authorization", "Bearer " + bearer);
+        if (body != null) {
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/json");
+            try (java.io.OutputStream o = c.getOutputStream()) { o.write(body.getBytes("UTF-8")); }
+        }
+        int code = c.getResponseCode();
+        InputStream in = code < 400 ? c.getInputStream() : c.getErrorStream();
+        StringBuilder sb = new StringBuilder();
+        if (in != null) try (BufferedReader r = new BufferedReader(new java.io.InputStreamReader(in, "UTF-8"))) {
+            String l; while ((l = r.readLine()) != null) sb.append(l);
+        }
+        org.json.JSONObject j;
+        try { j = new org.json.JSONObject(sb.length() == 0 ? "{}" : sb.toString()); } catch (Exception e) { j = new org.json.JSONObject(); }
+        if (code >= 400) throw new java.io.IOException(j.optString("message", "HTTP " + code));
+        return j;
+    }
+
+    private void loginDiscord() {
+        String ip = host.getText().toString().trim();
+        if (ip.isEmpty()) { say("Primero escribe la IP de ZeroTier de tu PC."); return; }
+        String b = base(ip);
+        new Thread(() -> {
+            try {
+                org.json.JSONObject start = http("POST", b + "/online/discord/start", "{}", null);
+                String state = start.getString("state");
+                String url = start.getString("url");
+                runOnUiThread(() -> showDiscord(b, state, url));
+            } catch (Exception e) {
+                say("No se pudo iniciar Discord: " + e.getMessage());
+            }
+        }).start();
+    }
+
+    /** Discord en una ventana dentro de la app: su redirect apunta a 127.0.0.1 (la PC), así que se atrapa aquí. */
+    private void showDiscord(String b, String state, String url) {
+        android.webkit.WebView web = new android.webkit.WebView(this);
+        web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
+        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this).setView(web).setNegativeButton("Cancelar", null).create();
+        final boolean[] done = { false };
+        web.setWebViewClient(new android.webkit.WebViewClient() {
+            private boolean check(String u) {
+                if (done[0] || u == null || !u.contains("/online/discord/callback")) return false;
+                done[0] = true;
+                dlg.dismiss();
+                finishDiscord(b, state, Uri.parse(u));
+                return true;
+            }
+            @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return check(r.getUrl().toString()); }
+            @Override public void onPageStarted(android.webkit.WebView v, String u, android.graphics.Bitmap f) { if (check(u)) v.stopLoading(); }
+        });
+        web.loadUrl(url);
+        dlg.show();
+        say("Inicia sesión con Discord y pulsa Autorizar.");
+    }
+
+    private void finishDiscord(String b, String state, Uri back) {
+        new Thread(() -> {
+            try {
+                String frag = back.getEncodedFragment();
+                if (frag != null && frag.contains("access_token=")) {
+                    Uri f = Uri.parse("x://y?" + frag);
+                    org.json.JSONObject body = new org.json.JSONObject().put("state", state).put("access_token", f.getQueryParameter("access_token"));
+                    http("POST", b + "/online/discord/token", body.toString(), null);
+                } else if (back.getQueryParameter("code") != null) {
+                    // Backend con Client Secret: el código se canjea en la PC.
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(b + "/online/discord/callback?code="
+                            + Uri.encode(back.getQueryParameter("code")) + "&state=" + Uri.encode(state)).openConnection();
+                    c.getResponseCode();
+                    c.disconnect();
+                } else {
+                    say("Discord canceló el inicio de sesión.");
+                    return;
+                }
+                for (int i = 0; i < 30; i++) {
+                    org.json.JSONObject p = http("GET", b + "/online/discord/poll?state=" + Uri.encode(state), null, null);
+                    String st = p.optString("status");
+                    if ("waiting".equals(st)) { Thread.sleep(1000); continue; }
+                    if ("ok".equals(st)) { saveSession(p); return; }
+                    if ("needsName".equals(st)) { runOnUiThread(() -> askName(b, p.optString("ticket"), p.optString("suggested"))); return; }
+                    say(p.optString("message", "No se pudo iniciar sesión."));
+                    return;
+                }
+                say("Discord tardó demasiado. Inténtalo otra vez.");
+            } catch (Exception e) {
+                say("No se pudo iniciar sesión: " + e.getMessage());
+            }
+        }).start();
+    }
+
+    private void askName(String b, String ticket, String suggested) {
+        android.widget.EditText name = field("Tu nombre en Fortnite (3 a 16)", suggested);
+        new android.app.AlertDialog.Builder(this).setTitle("Elige tu nombre").setView(name)
+                .setPositiveButton("CREAR CUENTA", (d, w) -> new Thread(() -> {
+                    try {
+                        org.json.JSONObject body = new org.json.JSONObject().put("ticket", ticket).put("name", name.getText().toString().trim());
+                        saveSession(http("POST", b + "/online/claim-name", body.toString(), null));
+                    } catch (Exception e) {
+                        say("No se pudo crear la cuenta: " + e.getMessage());
+                    }
+                }).start()).show();
+    }
+
+    private void saveSession(org.json.JSONObject s) throws Exception {
+        Builds.write(sessionFile(), s.getString("token") + " " + s.optString("username"));
+        say("Sesión iniciada: " + s.optString("username") + ". Ya puedes pulsar ABRIR 10.30.");
+    }
+
     /** null si el backend contesta; si no, un mensaje con la causa más probable. */
     private String probeBackend(String ip) {
         String base = ip.startsWith("http") ? ip : "http://" + ip;
@@ -106,6 +229,12 @@ public class MainActivity extends Activity {
         code = field("Código de inicio de sesión (opcional)", "");
         root.addView(code);
 
+        Button discord = button("ENTRAR CON DISCORD");
+        discord.setOnClickListener(v -> loginDiscord());
+        root.addView(discord);
+        String who = Builds.readText(sessionFile()).contains(" ") ? Builds.readText(sessionFile()).split(" ", 2)[1] : "";
+        if (!who.isEmpty()) say("Sesión: " + who);
+
         Button pick = button("ELEGIR CARPETA");
         pick.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_FOLDER));
         root.addView(pick);
@@ -160,14 +289,27 @@ public class MainActivity extends Activity {
         return b;
     }
 
-    private void say(String text) { runOnUiThread(() -> status.setText(text)); }
+    private void say(String text) { runOnUiThread(() -> { if (status != null) status.setText(text); }); }
 
     private void openGame() {
         new Thread(() -> {
             try {
                 File data = new File(getApplicationInfo().dataDir);
                 Builds.write(Builds.backendFile(data), host.getText().toString().trim());
-                Builds.write(Builds.codeFile(data), code.getText().toString().trim());
+                String manual = code.getText().toString().trim();
+                if (manual.isEmpty() && Builds.readText(sessionFile()).contains(" ")) {
+                    // Código de un solo uso de tu cuenta (Mongo) para que Fortnite entre sin pedir Epic.
+                    try {
+                        org.json.JSONObject r = http("POST", base(host.getText().toString().trim()) + "/online/exchange", "{}",
+                                Builds.readText(sessionFile()).split(" ", 2)[0]);
+                        manual = r.optString("code", "");
+                        say("Entrando como " + r.optString("username", "") + "...");
+                    } catch (Exception e) {
+                        say("Tu sesión de Discord expiró: pulsa ENTRAR CON DISCORD. (" + e.getMessage() + ")");
+                        return;
+                    }
+                }
+                Builds.write(Builds.codeFile(data), manual);
                 if (host.getText().toString().trim().isEmpty()) { say("Escribe la IP de ZeroTier de tu PC."); return; }
                 if (host.getText().toString().trim().matches("[0-9a-fA-F]{16}")) {
                     say("Eso es el ID de la RED de ZeroTier, no la IP de tu PC.\nEn la PC corre VER-IP-ZEROTIER.bat y escribe aquí el número que salga (ej. 172.30.12.34).");
