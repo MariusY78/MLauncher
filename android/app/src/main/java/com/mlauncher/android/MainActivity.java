@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
         status.setText(Builds.findSourceApk(this, VERSION) != null ? "APK encontrado." : "Todavía no hay APK en la carpeta.");
-        // (Los datos FortniteGame se mueven a UE4Game/FortniteGame/FortniteGame al pulsar ABRIR.)
+        // (Los datos FortniteGame se reparten en InstalledBundles/<paquete> al pulsar ABRIR.)
     }
 
     private Button button(String text) {
@@ -303,6 +303,8 @@ public class MainActivity extends Activity {
         File ue = new File(getExternalFilesDir(null), "UE4Game");
         sb.append("=== CARPETA UE4Game ===\n");
         listTree(ue, "", 0, sb, new int[] { 0 });
+        sb.append("=== CARPETA InstalledBundles ===\n");
+        listTree(new File(getExternalFilesDir(null), "InstalledBundles"), "", 0, sb, new int[] { 0 });
         sb.append('\n');
         File ulog = new File(ue, "FortniteGame/FortniteGame/Saved/Logs/FortniteGame.log");
         sb.append("=== REGISTRO DE UNREAL (" + ulog.length() / 1024 + " KB) ===\n");

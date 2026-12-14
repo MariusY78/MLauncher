@@ -107,31 +107,56 @@ public final class Builds {
     }
 
     /**
-     * Unreal en Android (bUseExternalFilesDir) busca "../../../FortniteGame/..." en
-     * <externo>/UE4Game/FortniteGame/FortniteGame. Se MUEVE ahí la carpeta FortniteGame de la build elegida (mismo disco:
-     * instantáneo) y la de otra versión que estuviera puesta regresa a su carpeta builds/<versión>.
+     * Fortnite de celular NO lee los .pak de FortniteGame/Content/Paks: su FortInstallBundleManager los monta desde
+     * <externo>/InstalledBundles/<paquete>/FortniteGame/Content/Paks (paquetes del manifest de Epic: Startup,
+     * KairosCapture, FortniteBR, FortniteCampaign y sus "Optional"). Aquí se MUEVE cada archivo de la build a su paquete
+     * (mismo disco: instantáneo). La marca va fuera de las carpetas del juego, que el instalador de Epic limpia.
      */
     static void placeGameData(Context c, String v, Progress p) throws IOException {
-        File slot = new File(c.getExternalFilesDir(null), "UE4Game/FortniteGame/FortniteGame");
-        // Fuera de la carpeta del juego: el instalador de Epic borra lo que no es suyo dentro de UE4Game/FortniteGame.
+        File root = new File(c.getExternalFilesDir(null), "InstalledBundles");
         File owner = new File(c.getFilesDir(), "datos-puestos.txt");
-        String placed = read(owner);
+        File check = new File(root, "Startup/FortniteGame/Content/Paks/pakchunk0-Android_ASTCClient.pak");
         File mine = new File(externalDir(c, v), "FortniteGame");
-        if (placed == null && slot.exists()) placed = v;   // instalaciones de antes de este cambio
-        if (v.equals(placed) && slot.exists()) {
-            if (mine.exists()) p.step("Aviso: hay otra copia de FortniteGame en builds/" + v + "; se usa la que ya está puesta.");
-            return;
+        if (v.equals(read(owner)) && check.exists() && !mine.exists()) return;
+        if (!mine.exists()) {
+            if (check.exists()) { write(owner, v); return; }
+            throw new IOException("Falta la carpeta FortniteGame de " + v + " (usa ELEGIR CARPETA).");
         }
-        if (slot.exists() && placed != null) {
-            File back = new File(externalDir(c, placed), "FortniteGame");
-            if (!back.exists() && !slot.renameTo(back)) throw new IOException("No pude devolver los datos de " + placed);
-        }
-        if (!mine.exists()) throw new IOException("Falta la carpeta FortniteGame de " + v + " (usa ELEGIR CARPETA).");
-        slot.getParentFile().mkdirs();
-        if (slot.exists()) deleteTree(slot);
-        p.step("Poniendo los datos de " + v + " en su lugar...");
-        if (!mine.renameTo(slot)) throw new IOException("No pude mover FortniteGame a " + slot);
+        p.step("Acomodando los datos de " + v + " como los pide Fortnite...");
+        int[] n = { 0 };
+        placeTree(mine, mine, root, n);
+        deleteTree(mine);
         write(owner, v);
+        p.step("Datos de " + v + " listos (" + n[0] + " archivos).");
+    }
+
+    private static void placeTree(File base, File f, File root, int[] n) throws IOException {
+        File[] kids = f.listFiles();
+        if (kids == null) return;
+        for (File k : kids) {
+            if (k.isDirectory()) { placeTree(base, k, root, n); continue; }
+            String rel = base.toURI().relativize(k.toURI()).getPath();          // p. ej. Content/Paks/pakchunk0-....pak
+            File dest = new File(root, bundleFor(k.getName()) + "/FortniteGame/" + rel);
+            dest.getParentFile().mkdirs();
+            if (dest.exists()) dest.delete();
+            if (!k.renameTo(dest)) {
+                copy(new FileInputStream(k), new FileOutputStream(dest));
+                k.delete();
+            }
+            n[0]++;
+        }
+    }
+
+    /** Paquete de Epic (InstallTags del manifest 10.30 Android) al que pertenece cada archivo de FortniteGame. */
+    static String bundleFor(String name) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("^pakchunk(\\d+)(?:_s\\d+)?(optional)?-").matcher(name.toLowerCase());
+        if (!m.find()) return "FortniteBR";                       // videos, repeticiones, textos legales
+        int chunk = Integer.parseInt(m.group(1));
+        String b = chunk == 0 ? "Startup"
+                : (chunk == 1 || chunk == 2 || chunk == 5 || chunk == 7 || chunk == 8) ? "KairosCapture"
+                : chunk == 11 ? "FortniteCampaign"
+                : "FortniteBR";
+        return m.group(2) != null ? b + "Optional" : b;
     }
 
     static void copy(InputStream in, OutputStream out) throws IOException {
