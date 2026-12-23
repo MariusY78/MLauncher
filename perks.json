@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-14T05:54:16.521Z",
+ "updated": "2026-12-23T20:08:30.003Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
    "vbucks": 0,
+   "vbucksOps": [],
    "vbucksStamp": "",
    "items": [
     "AthenaCharacter:cid_115_athena_commando_m_carbideblue",
@@ -15,6 +16,7 @@
   "mariusy78": {
    "discordId": "",
    "vbucks": 1000,
+   "vbucksOps": [],
    "vbucksStamp": "1797227649441",
    "items": [
     "AthenaCharacter:CID_051_Athena_Commando_M_HolidayElf",
@@ -297,6 +299,21 @@
     "AthenaCharacter:CID_105_Athena_Commando_F_SpaceBlack",
     "AthenaDance:eid_wiggleraisin",
     "AthenaDance:EID_Tidy"
+   ],
+   "note": ""
+  },
+  "prueba2": {
+   "discordId": "",
+   "vbucks": null,
+   "vbucksOps": [],
+   "vbucksStamp": "",
+   "items": [
+    "AthenaDance:spid_067_ggsnowman",
+    "AthenaDance:spid_061_spiderweb",
+    "AthenaLoadingScreen:lsid_079_plane",
+    "AthenaDance:spid_102_ggaztec",
+    "AthenaBackpack:BID_163_IceKing",
+    "AthenaCharacter:CID_080_Athena_Commando_M_Space"
    ],
    "note": ""
   }
