@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:08:30.003Z",
+ "updated": "2026-12-23T20:09:00.465Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -298,7 +298,34 @@
     "AthenaDance:EID_Worm",
     "AthenaCharacter:CID_105_Athena_Commando_F_SpaceBlack",
     "AthenaDance:eid_wiggleraisin",
-    "AthenaDance:EID_Tidy"
+    "AthenaDance:EID_Tidy",
+    "AthenaCharacter:CID_053_Athena_Commando_M_SkiDude",
+    "AthenaCharacter:CID_054_Athena_Commando_M_SkiDude_USA",
+    "AthenaCharacter:CID_055_Athena_Commando_M_SkiDude_CAN",
+    "AthenaCharacter:CID_056_Athena_Commando_M_SkiDude_GBR",
+    "AthenaCharacter:CID_057_Athena_Commando_M_SkiDude_FRA",
+    "AthenaCharacter:CID_058_Athena_Commando_M_SkiDude_GER",
+    "AthenaCharacter:CID_059_Athena_Commando_M_SkiDude_CHN",
+    "AthenaCharacter:CID_060_Athena_Commando_M_SkiDude_KOR",
+    "AthenaCharacter:CID_061_Athena_Commando_F_SkiGirl",
+    "AthenaCharacter:CID_062_Athena_Commando_F_SkiGirl_USA",
+    "AthenaCharacter:CID_063_Athena_Commando_F_SkiGirl_CAN",
+    "AthenaCharacter:CID_064_Athena_Commando_F_SkiGirl_GBR",
+    "AthenaCharacter:CID_065_Athena_Commando_F_SkiGirl_FRA",
+    "AthenaCharacter:CID_066_Athena_Commando_F_SkiGirl_GER",
+    "AthenaCharacter:CID_067_Athena_Commando_F_SkiGirl_CHN",
+    "AthenaCharacter:CID_068_Athena_Commando_F_SkiGirl_KOR",
+    "AthenaCharacter:CID_071_Athena_Commando_M_Wukong",
+    "AthenaCharacter:CID_072_Athena_Commando_M_Scout",
+    "AthenaCharacter:CID_074_Athena_Commando_F_Stripe",
+    "AthenaCharacter:CID_075_Athena_Commando_F_Stripe",
+    "AthenaCharacter:CID_076_Athena_Commando_F_Sup",
+    "AthenaCharacter:CID_077_Athena_Commando_M_Sup",
+    "AthenaCharacter:CID_078_Athena_Commando_M_Camo",
+    "AthenaCharacter:CID_079_Athena_Commando_F_Camo",
+    "AthenaDance:EID_Flapper",
+    "AthenaDance:EID_Flex",
+    "AthenaDance:EID_PureSalt"
    ],
    "note": ""
   },
