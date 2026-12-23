@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:09:00.465Z",
+ "updated": "2026-12-23T21:48:25.915Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -340,7 +340,8 @@
     "AthenaLoadingScreen:lsid_079_plane",
     "AthenaDance:spid_102_ggaztec",
     "AthenaBackpack:BID_163_IceKing",
-    "AthenaCharacter:CID_080_Athena_Commando_M_Space"
+    "AthenaCharacter:CID_080_Athena_Commando_M_Space",
+    "AthenaCharacter:CID_116_Athena_Commando_M_CarbideBlack"
    ],
    "note": ""
   }
