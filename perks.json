@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:48:25.915Z",
+ "updated": "2026-12-24T22:15:12.465Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -9,7 +9,16 @@
    "items": [
     "AthenaCharacter:cid_115_athena_commando_m_carbideblue",
     "AthenaCharacter:cid_125_athena_commando_m_tacticalwoodland",
-    "AthenaCharacter:CID_028_Athena_Commando_F"
+    "AthenaCharacter:CID_028_Athena_Commando_F",
+    "AthenaCharacter:CID_045_Athena_Commando_M_HolidaySweater",
+    "AthenaCharacter:CID_046_Athena_Commando_F_HolidaySweater",
+    "AthenaCharacter:CID_047_Athena_Commando_F_HolidayReindeer",
+    "AthenaCharacter:CID_048_Athena_Commando_F_HolidayGingerbread",
+    "AthenaCharacter:CID_049_Athena_Commando_M_HolidayGingerbread",
+    "AthenaCharacter:CID_050_Athena_Commando_M_HolidayNutcracker",
+    "AthenaGlider:Glider_Warthog",
+    "AthenaPickaxe:Pickaxe_ID_015_HolidayCandyCane",
+    "AthenaGlider:Umbrella_Snowflake"
    ],
    "note": ""
   },
