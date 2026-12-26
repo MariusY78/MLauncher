@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:54:45.302Z",
+ "updated": "2026-12-26T17:55:46.359Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -384,7 +384,20 @@
     "AthenaSkyDiveContrail:Trails_ID_045_Undertow",
     "AthenaSkyDiveContrail:Trails_ID_044_Lava",
     "AthenaCharacter:CID_400_Athena_Commando_M_AshtonSaltLake",
-    "AthenaCharacter:CID_399_Athena_Commando_F_AshtonBoardwalk"
+    "AthenaCharacter:CID_399_Athena_Commando_F_AshtonBoardwalk",
+    "AthenaCharacter:CID_438_Athena_Commando_M_WinterGhoulEclipse",
+    "AthenaBackpack:BID_286_WinterGhoulMaleEclipse",
+    "AthenaGlider:Glider_ID_131_SpeedyMidnight",
+    "AthenaCharacter:CID_371_Athena_Commando_M_SpeedyMidnight",
+    "AthenaPickaxe:Pickaxe_ID_178_SpeedyMidnight",
+    "AthenaSkyDiveContrail:Trails_ID_063_BeachBalls",
+    "AthenaSkyDiveContrail:Trails_ID_059_Sony2",
+    "AthenaSkyDiveContrail:Trails_ID_057_BattleSuit",
+    "AthenaSkyDiveContrail:Trails_ID_056_StormTracker",
+    "AthenaSkyDiveContrail:Trails_ID_055_Bananas",
+    "AthenaSkyDiveContrail:Trails_ID_054_KpopGlow",
+    "AthenaSkyDiveContrail:Trails_ID_051_NeonTubes",
+    "AthenaSkyDiveContrail:Trails_ID_027_Sands"
    ],
    "note": ""
   },
