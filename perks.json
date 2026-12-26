@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:43:55.239Z",
+ "updated": "2026-12-26T17:44:45.581Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -333,7 +333,13 @@
     "AthenaGlider:Glider_ID_072_Bling",
     "AthenaSkyDiveContrail:Trails_ID_021_Bling",
     "AthenaSkyDiveContrail:Trails_ID_020_RavenQuill",
-    "AthenaSkyDiveContrail:Trails_ID_019_PSBurnout"
+    "AthenaSkyDiveContrail:Trails_ID_019_PSBurnout",
+    "AthenaCharacter:CID_246_Athena_Commando_F_Grave",
+    "AthenaPickaxe:Pickaxe_ID_116_Celestial",
+    "AthenaPickaxe:Pickaxe_ID_115_EvilCowboy",
+    "AthenaPickaxe:Pickaxe_ID_109_SkullTrooper",
+    "AthenaGlider:Umbrella_Season_06",
+    "AthenaGlider:Glider_ID_090_Celestial"
    ],
    "note": ""
   },
