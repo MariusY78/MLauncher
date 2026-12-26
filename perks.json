@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:43:26.082Z",
+ "updated": "2026-12-26T17:43:36.637Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -328,7 +328,8 @@
     "AthenaBackpack:BID_076_Shark",
     "AthenaCharacter:CID_206_Athena_Commando_M_Bling",
     "AthenaBackpack:BID_101_BlingFemale",
-    "AthenaCharacter:CID_195_Athena_Commando_F_Bling"
+    "AthenaCharacter:CID_195_Athena_Commando_F_Bling",
+    "AthenaGlider:Glider_ID_058_Shark"
    ],
    "note": ""
   },
