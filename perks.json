@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:55:46.359Z",
+ "updated": "2026-12-26T17:56:47.606Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -397,7 +397,17 @@
     "AthenaSkyDiveContrail:Trails_ID_055_Bananas",
     "AthenaSkyDiveContrail:Trails_ID_054_KpopGlow",
     "AthenaSkyDiveContrail:Trails_ID_051_NeonTubes",
-    "AthenaSkyDiveContrail:Trails_ID_027_Sands"
+    "AthenaSkyDiveContrail:Trails_ID_027_Sands",
+    "AthenaCharacter:CID_512_Athena_Commando_F_CubePaintRedKnight",
+    "AthenaCharacter:CID_513_Athena_Commando_M_CubePaintJonesy",
+    "AthenaBackpack:BID_343_CubeRedKnight",
+    "AthenaBackpack:BID_344_CubeWildCard",
+    "AthenaGlider:Umbrella_Season_10",
+    "AthenaSkyDiveContrail:Trails_ID_074_DriftLightning",
+    "AthenaSkyDiveContrail:Trails_ID_075_Celestial",
+    "AthenaSkyDiveContrail:Trails_ID_068_Popcorn",
+    "AthenaSkyDiveContrail:Trails_ID_066_TacticalHUD",
+    "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "note": ""
   },
