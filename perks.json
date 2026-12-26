@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:44:45.581Z",
+ "updated": "2026-12-26T17:52:00.186Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -339,7 +339,20 @@
     "AthenaPickaxe:Pickaxe_ID_115_EvilCowboy",
     "AthenaPickaxe:Pickaxe_ID_109_SkullTrooper",
     "AthenaGlider:Umbrella_Season_06",
-    "AthenaGlider:Glider_ID_090_Celestial"
+    "AthenaGlider:Glider_ID_090_Celestial",
+    "AthenaCharacter:CID_235_Athena_Commando_M_Scarecrow",
+    "AthenaCharacter:CID_228_Athena_Commando_M_Vampire",
+    "AthenaGlider:Glider_ID_097_Feathers",
+    "AthenaGlider:Glider_ID_094_SamuraiUltra",
+    "AthenaDance:EID_WIR",
+    "AthenaDance:EID_ScoreCard",
+    "AthenaSkyDiveContrail:Trails_ID_024_DieselSmoke",
+    "AthenaSkyDiveContrail:Trails_ID_023_Fireflies",
+    "AthenaSkyDiveContrail:Trails_ID_022_GreenSmoke",
+    "AthenaSkyDiveContrail:Trails_ID_31_GreenFlame",
+    "AthenaSkyDiveContrail:Trails_ID_026_Bats",
+    "AthenaSkyDiveContrail:Trails_ID_025_JackOLantern",
+    "AthenaCharacter:CID_250_Athena_Commando_M_EvilCowboy"
    ],
    "note": ""
   },
