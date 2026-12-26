@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:43:36.637Z",
+ "updated": "2026-12-26T17:43:55.239Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -329,7 +329,11 @@
     "AthenaCharacter:CID_206_Athena_Commando_M_Bling",
     "AthenaBackpack:BID_101_BlingFemale",
     "AthenaCharacter:CID_195_Athena_Commando_F_Bling",
-    "AthenaGlider:Glider_ID_058_Shark"
+    "AthenaGlider:Glider_ID_058_Shark",
+    "AthenaGlider:Glider_ID_072_Bling",
+    "AthenaSkyDiveContrail:Trails_ID_021_Bling",
+    "AthenaSkyDiveContrail:Trails_ID_020_RavenQuill",
+    "AthenaSkyDiveContrail:Trails_ID_019_PSBurnout"
    ],
    "note": ""
   },
