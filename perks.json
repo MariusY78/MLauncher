@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:53:33.902Z",
+ "updated": "2026-12-26T17:54:45.302Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -373,7 +373,18 @@
     "AthenaPickaxe:Pickaxe_ID_156_RavenQuillFrozen",
     "AthenaPickaxe:Pickaxe_ID_155_ValentinesFrozen",
     "AthenaPickaxe:Pickaxe_ID_154_Squishy",
-    "AthenaGlider:Glider_ID_119_ReaperFrozen"
+    "AthenaGlider:Glider_ID_119_ReaperFrozen",
+    "AthenaCharacter:CID_370_Athena_Commando_M_EvilSuit",
+    "AthenaCharacter:CID_313_Athena_Commando_M_KpopFashion",
+    "AthenaCharacter:CID_349_Athena_Commando_M_Banana",
+    "AthenaGlider:Umbrella_Season_08",
+    "AthenaSkyDiveContrail:Trails_ID_048_Spectral",
+    "AthenaSkyDiveContrail:Trails_ID_047_AmmoBelt",
+    "AthenaSkyDiveContrail:Trails_ID_046_Clover",
+    "AthenaSkyDiveContrail:Trails_ID_045_Undertow",
+    "AthenaSkyDiveContrail:Trails_ID_044_Lava",
+    "AthenaCharacter:CID_400_Athena_Commando_M_AshtonSaltLake",
+    "AthenaCharacter:CID_399_Athena_Commando_F_AshtonBoardwalk"
    ],
    "note": ""
   },
