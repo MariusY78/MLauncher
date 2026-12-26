@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:52:00.186Z",
+ "updated": "2026-12-26T17:53:33.902Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -352,7 +352,28 @@
     "AthenaSkyDiveContrail:Trails_ID_31_GreenFlame",
     "AthenaSkyDiveContrail:Trails_ID_026_Bats",
     "AthenaSkyDiveContrail:Trails_ID_025_JackOLantern",
-    "AthenaCharacter:CID_250_Athena_Commando_M_EvilCowboy"
+    "AthenaCharacter:CID_250_Athena_Commando_M_EvilCowboy",
+    "AthenaSkyDiveContrail:Trails_ID_014_Vines",
+    "AthenaCharacter:CID_295_Athena_Commando_M_CupidWinter",
+    "AthenaCharacter:CID_294_Athena_Commando_F_RedKnightWinter",
+    "AthenaCharacter:CID_293_Athena_Commando_M_RavenWinter",
+    "AthenaBackpack:BID_191_WinterGhoulMale",
+    "AthenaBackpack:BID_167_RedKnightWinterFemale",
+    "AthenaBackpack:BID_168_CupidWinterMale",
+    "AthenaBackpack:BID_166_RavenWinterMale",
+    "AthenaPickaxe:Pickaxe_ID_143_FlintlockWinter",
+    "AthenaGlider:Umbrella_Season_07",
+    "AthenaSkyDiveContrail:Trails_ID_037_Glyphs",
+    "AthenaSkyDiveContrail:Trails_ID_036_FiberOptics",
+    "AthenaSkyDiveContrail:Trails_ID_034_SwirlySmoke",
+    "AthenaSkyDiveContrail:Trails_ID_033_Snowflakes",
+    "AthenaSkyDiveContrail:Trails_ID_032_StringLights",
+    "AthenaCharacter:CID_333_Athena_Commando_M_Squishy",
+    "AthenaCharacter:CID_343_Athena_Commando_M_CupidDark",
+    "AthenaPickaxe:Pickaxe_ID_156_RavenQuillFrozen",
+    "AthenaPickaxe:Pickaxe_ID_155_ValentinesFrozen",
+    "AthenaPickaxe:Pickaxe_ID_154_Squishy",
+    "AthenaGlider:Glider_ID_119_ReaperFrozen"
    ],
    "note": ""
   },
