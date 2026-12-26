@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:41:01.079Z",
+ "updated": "2026-12-26T17:42:21.584Z",
  "players": {
   "bruno_lc87": {
    "discordId": "",
@@ -312,7 +312,17 @@
     "AthenaDance:EID_KissKiss",
     "AthenaDance:EID_RideThePony_Athena",
     "AthenaDance:EID_RocketRodeo",
-    "AthenaPickaxe:Pickaxe_ID_043_OrbitingPlanets"
+    "AthenaPickaxe:Pickaxe_ID_043_OrbitingPlanets",
+    "AthenaCharacter:CID_160_Athena_Commando_M_SpeedyRed",
+    "AthenaCharacter:CID_156_Athena_Commando_F_FuzzyBearInd",
+    "AthenaPickaxe:Pickaxe_ID_065_SpeedyRed",
+    "AthenaGlider:Glider_ID_047_SpeedyRed",
+    "AthenaDance:EID_BoogieDown",
+    "AthenaSkyDiveContrail:Trails_ID_009_Hearts",
+    "AthenaSkyDiveContrail:Trails_ID_008_Lightning",
+    "AthenaSkyDiveContrail:Trails_ID_010_RetroScifi",
+    "AthenaSkyDiveContrail:Trails_ID_012_Spraypaint",
+    "AthenaDance:eid_infinitedabraisin"
    ],
    "note": ""
   },
