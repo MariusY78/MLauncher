@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-28T18:44:53.198Z",
+ "updated": "2026-12-28T18:51:06.142Z",
  "players": {
   "bruno_lc87": {
-   "discordId": "1430369291492003942",
+   "uid": "3b5c02a7cfb206e1",
    "vbucks": 0,
    "vbucksOps": [
     {
@@ -25,10 +25,10 @@
    ],
    "drops": [],
    "note": "",
-   "at": "2026-12-28T18:44:50.158Z"
+   "at": "2026-12-28T18:51:03.084Z"
   },
   "mariusy78": {
-   "discordId": "873258449335648286",
+   "uid": "13ebcb7f40b99b89",
    "vbucks": 1000,
    "vbucksOps": [],
    "vbucksStamp": "1797227649441",
@@ -413,10 +413,10 @@
    ],
    "drops": [],
    "note": "",
-   "at": "2026-12-28T18:44:50.158Z"
+   "at": "2026-12-28T18:51:03.084Z"
   },
   "prueba2": {
-   "discordId": "",
+   "uid": "",
    "vbucks": null,
    "vbucksOps": [],
    "vbucksStamp": "",
