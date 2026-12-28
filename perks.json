@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:35:59.588Z",
+ "updated": "2026-12-28T19:36:22.504Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -432,18 +432,12 @@
     "AthenaDance:spid_102_ggaztec",
     "AthenaBackpack:BID_163_IceKing",
     "AthenaCharacter:CID_116_Athena_Commando_M_CarbideBlack",
-    "AthenaCharacter:CID_013_Athena_Commando_F"
+    "AthenaCharacter:CID_013_Athena_Commando_F",
+    "AthenaCharacter:CID_080_Athena_Commando_M_Space"
    ],
-   "drops": [
-    {
-     "id": "my7ogk42bnd8da",
-     "items": [
-      "AthenaCharacter:CID_080_Athena_Commando_M_Space"
-     ]
-    }
-   ],
+   "drops": [],
    "note": "",
-   "at": "2026-12-28T19:35:56.433Z"
+   "at": "2026-12-28T19:36:19.069Z"
   }
  },
  "removed": {}
