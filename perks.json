@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T17:56:47.606Z",
+ "updated": "2026-12-28T18:44:53.198Z",
  "players": {
   "bruno_lc87": {
-   "discordId": "",
+   "discordId": "1430369291492003942",
    "vbucks": 0,
    "vbucksOps": [
     {
@@ -23,10 +23,12 @@
     "AthenaPickaxe:Pickaxe_ID_015_HolidayCandyCane",
     "AthenaGlider:Umbrella_Snowflake"
    ],
-   "note": ""
+   "drops": [],
+   "note": "",
+   "at": "2026-12-28T18:44:50.158Z"
   },
   "mariusy78": {
-   "discordId": "",
+   "discordId": "873258449335648286",
    "vbucks": 1000,
    "vbucksOps": [],
    "vbucksStamp": "1797227649441",
@@ -409,7 +411,9 @@
     "AthenaSkyDiveContrail:Trails_ID_066_TacticalHUD",
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
-   "note": ""
+   "drops": [],
+   "note": "",
+   "at": "2026-12-28T18:44:50.158Z"
   },
   "prueba2": {
    "discordId": "",
@@ -425,7 +429,10 @@
     "AthenaCharacter:CID_080_Athena_Commando_M_Space",
     "AthenaCharacter:CID_116_Athena_Commando_M_CarbideBlack"
    ],
-   "note": ""
+   "drops": [],
+   "note": "",
+   "at": "2026-12-26T17:56:47.606Z"
   }
- }
+ },
+ "removed": {}
 }
