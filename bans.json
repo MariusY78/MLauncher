@@ -1,1 +1,7 @@
-[]
+[
+ {
+  "machine": "00000000deadbeef",
+  "note": "prueba del panel",
+  "at": "2026-12-28T20:16:16.476Z"
+ }
+]
