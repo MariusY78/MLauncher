@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:58:09.710Z",
+ "updated": "2026-12-28T21:58:46.201Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -408,8 +408,7 @@
     "AthenaSkyDiveContrail:Trails_ID_075_Celestial",
     "AthenaSkyDiveContrail:Trails_ID_068_Popcorn",
     "AthenaSkyDiveContrail:Trails_ID_066_TacticalHUD",
-    "AthenaSkyDiveContrail:Trails_ID_065_DJRemix",
-    "AthenaCharacter:CID_153_Athena_Commando_F_CarbideBlack"
+    "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
     {
@@ -417,10 +416,16 @@
      "items": [
       "AthenaCharacter:CID_015_Athena_Commando_F"
      ]
+    },
+    {
+     "id": "my7tk64m6iethj",
+     "items": [
+      "AthenaCharacter:CID_153_Athena_Commando_F_CarbideBlack"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-28T21:58:06.590Z"
+   "at": "2026-12-28T21:58:43.079Z"
   },
   "prueba2": {
    "uid": "",
