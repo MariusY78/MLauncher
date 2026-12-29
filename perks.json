@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:23.632Z",
+ "updated": "2026-12-29T02:11:30.729Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -133,7 +133,6 @@
     "AthenaSkyDiveContrail:Trails_ID_001_Disco",
     "AthenaSkyDiveContrail:Trails_ID_003_Fire",
     "AthenaSkyDiveContrail:Trails_ID_002_Rainbow",
-    "AthenaBackpack:BID_040_Wukong",
     "AthenaBackpack:BID_024_Space",
     "AthenaBackpack:BID_026_Brite",
     "AthenaBackpack:BID_029_RetroGrey",
@@ -142,12 +141,10 @@
     "AthenaBackpack:BID_032_FounderMale",
     "AthenaBackpack:BID_033_FounderFemale",
     "AthenaBackpack:BID_034_RockerPunk",
-    "AthenaBackpack:BID_035_Scathach",
     "AthenaBackpack:BID_036_Raven",
     "AthenaBackpack:BID_039_SpaceBlackFemale",
     "AthenaBackpack:BID_041_PajamaParty",
     "AthenaBackpack:BID_042_Fishhead",
-    "AthenaBackpack:BID_043_Pizza",
     "AthenaCharacter:CID_080_Athena_Commando_M_Space",
     "AthenaCharacter:CID_081_Athena_Commando_F_Space",
     "AthenaCharacter:CID_082_Athena_Commando_M_Scavenger",
@@ -862,10 +859,28 @@
      "items": [
       "AthenaBackpack:BID_038_BunnyFemale"
      ]
+    },
+    {
+     "id": "my82l510oz79d8",
+     "items": [
+      "AthenaBackpack:BID_035_Scathach"
+     ]
+    },
+    {
+     "id": "my82l5vvgc8825",
+     "items": [
+      "AthenaBackpack:BID_043_Pizza"
+     ]
+    },
+    {
+     "id": "my82l791qojdhm",
+     "items": [
+      "AthenaBackpack:BID_040_Wukong"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:20.534Z"
+   "at": "2026-12-29T02:11:27.664Z"
   },
   "prueba2": {
    "uid": "",
