@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:37.577Z",
+ "updated": "2026-12-29T02:11:46.559Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -92,7 +92,6 @@
     "AthenaPickaxe:HappyPickaxe",
     "AthenaPickaxe:BoltOnPickaxe",
     "AthenaGlider:Glider_ID_020_Fighter",
-    "AthenaGlider:Glider_ID_014_Dragon",
     "AthenaGlider:Glider_ID_013_PSBlue",
     "AthenaGlider:Glider_ID_012_TeddyBear",
     "AthenaGlider:Umbrella_Snowflake",
@@ -887,10 +886,16 @@
      "items": [
       "AthenaCharacter:CID_100_Athena_Commando_M_CuChulainn"
      ]
+    },
+    {
+     "id": "my82ljg68f5y1p",
+     "items": [
+      "AthenaGlider:Glider_ID_014_Dragon"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:33.764Z"
+   "at": "2026-12-29T02:11:43.473Z"
   },
   "prueba2": {
    "uid": "",
