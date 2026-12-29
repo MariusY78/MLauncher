@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:08:27.553Z",
+ "updated": "2026-12-29T02:08:41.650Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -413,10 +413,22 @@
      "items": [
       "AthenaCharacter:CID_023_Athena_Commando_F"
      ]
+    },
+    {
+     "id": "my82hjxhbxxqt4",
+     "items": [
+      "AthenaDance:SPID_112_RockPeople"
+     ]
+    },
+    {
+     "id": "my82hkqocxv56o",
+     "items": [
+      "AthenaDance:SPID_102_GGAztec"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:08:24.427Z"
+   "at": "2026-12-29T02:08:38.537Z"
   },
   "prueba2": {
    "uid": "",
