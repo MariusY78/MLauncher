@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:12:26.877Z",
+ "updated": "2026-12-29T02:12:39.163Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -82,9 +82,7 @@
     "AthenaPickaxe:Pickaxe_ID_013_Teslacoil",
     "AthenaPickaxe:Pickaxe_ID_012_District",
     "AthenaPickaxe:Pickaxe_ID_011_Medieval",
-    "AthenaPickaxe:Pickaxe_Flamingo",
     "AthenaPickaxe:Pickaxe_Deathvalley",
-    "AthenaPickaxe:HappyPickaxe",
     "AthenaGlider:Umbrella_Snowflake",
     "AthenaGlider:Solo_Umbrella",
     "AthenaGlider:Glider_Warthog",
@@ -301,18 +299,6 @@
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
-    {
-     "id": "my82hq38ensydo",
-     "items": [
-      "AthenaDance:Emoji_Hoarder"
-     ]
-    },
-    {
-     "id": "my82hqy7856iwg",
-     "items": [
-      "AthenaDance:Emoji_GoodGame"
-     ]
-    },
     {
      "id": "my82huhixr2o0q",
      "items": [
@@ -900,10 +886,22 @@
      "items": [
       "AthenaPickaxe:BoltOnPickaxe"
      ]
+    },
+    {
+     "id": "my82mm5jx8mb1j",
+     "items": [
+      "AthenaPickaxe:HappyPickaxe"
+     ]
+    },
+    {
+     "id": "my82mo0l1abxq8",
+     "items": [
+      "AthenaPickaxe:Pickaxe_Flamingo"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:12:23.797Z"
+   "at": "2026-12-29T02:12:36.046Z"
   },
   "prueba2": {
    "uid": "",
