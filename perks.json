@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:09.201Z",
+ "updated": "2026-12-29T02:11:17.745Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -136,7 +136,6 @@
     "AthenaBackpack:BID_040_Wukong",
     "AthenaBackpack:BID_024_Space",
     "AthenaBackpack:BID_026_Brite",
-    "AthenaBackpack:BID_028_SpaceBlack",
     "AthenaBackpack:BID_029_RetroGrey",
     "AthenaBackpack:BID_030_TacticalRogue",
     "AthenaBackpack:BID_031_Dinosaur",
@@ -210,7 +209,6 @@
     "AthenaPickaxe:Pickaxe_ID_034_RockerPunk",
     "AthenaPickaxe:Pickaxe_ID_035_Prismatic",
     "AthenaPickaxe:Pickaxe_ID_037_Stealth",
-    "AthenaPickaxe:Pickaxe_ID_038_Carrot",
     "AthenaPickaxe:Pickaxe_ID_039_TacticalBlack",
     "AthenaPickaxe:Pickaxe_ID_040_Pizza",
     "AthenaPickaxe:Pickaxe_ID_041_PajamaParty",
@@ -842,10 +840,22 @@
      "items": [
       "AthenaBackpack:BID_027_Scavenger"
      ]
+    },
+    {
+     "id": "my82kw85il7gx7",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_038_Carrot"
+     ]
+    },
+    {
+     "id": "my82kx6ir1hcuu",
+     "items": [
+      "AthenaBackpack:BID_028_SpaceBlack"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:06.087Z"
+   "at": "2026-12-29T02:11:14.618Z"
   },
   "prueba2": {
    "uid": "",
