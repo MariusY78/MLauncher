@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:46.559Z",
+ "updated": "2026-12-29T02:11:51.401Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -91,8 +91,6 @@
     "AthenaPickaxe:Pickaxe_Deathvalley",
     "AthenaPickaxe:HappyPickaxe",
     "AthenaPickaxe:BoltOnPickaxe",
-    "AthenaGlider:Glider_ID_020_Fighter",
-    "AthenaGlider:Glider_ID_013_PSBlue",
     "AthenaGlider:Glider_ID_012_TeddyBear",
     "AthenaGlider:Umbrella_Snowflake",
     "AthenaGlider:Solo_Umbrella",
@@ -892,10 +890,22 @@
      "items": [
       "AthenaGlider:Glider_ID_014_Dragon"
      ]
+    },
+    {
+     "id": "my82lmdthkcqcp",
+     "items": [
+      "AthenaGlider:Glider_ID_020_Fighter"
+     ]
+    },
+    {
+     "id": "my82ln6kp9nz17",
+     "items": [
+      "AthenaGlider:Glider_ID_013_PSBlue"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:43.473Z"
+   "at": "2026-12-29T02:11:48.308Z"
   },
   "prueba2": {
    "uid": "",
