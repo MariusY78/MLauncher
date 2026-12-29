@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:17.745Z",
+ "updated": "2026-12-29T02:11:23.632Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -144,8 +144,6 @@
     "AthenaBackpack:BID_034_RockerPunk",
     "AthenaBackpack:BID_035_Scathach",
     "AthenaBackpack:BID_036_Raven",
-    "AthenaBackpack:BID_037_BunnyMale",
-    "AthenaBackpack:BID_038_BunnyFemale",
     "AthenaBackpack:BID_039_SpaceBlackFemale",
     "AthenaBackpack:BID_041_PajamaParty",
     "AthenaBackpack:BID_042_Fishhead",
@@ -852,10 +850,22 @@
      "items": [
       "AthenaBackpack:BID_028_SpaceBlack"
      ]
+    },
+    {
+     "id": "my82l12im9ujgn",
+     "items": [
+      "AthenaBackpack:BID_037_BunnyMale"
+     ]
+    },
+    {
+     "id": "my82l1qog2ifgj",
+     "items": [
+      "AthenaBackpack:BID_038_BunnyFemale"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:14.618Z"
+   "at": "2026-12-29T02:11:20.534Z"
   },
   "prueba2": {
    "uid": "",
