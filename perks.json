@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:09:53.027Z",
+ "updated": "2026-12-29T02:10:10.513Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -295,7 +295,6 @@
     "AthenaCharacter:CID_333_Athena_Commando_M_Squishy",
     "AthenaCharacter:CID_343_Athena_Commando_M_CupidDark",
     "AthenaPickaxe:Pickaxe_ID_156_RavenQuillFrozen",
-    "AthenaPickaxe:Pickaxe_ID_155_ValentinesFrozen",
     "AthenaPickaxe:Pickaxe_ID_154_Squishy",
     "AthenaGlider:Glider_ID_119_ReaperFrozen",
     "AthenaCharacter:CID_370_Athena_Commando_M_EvilSuit",
@@ -771,10 +770,16 @@
      "items": [
       "AthenaLoadingScreen:LSID_002_Raptor"
      ]
+    },
+    {
+     "id": "my82jhas1qvv1o",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_155_ValentinesFrozen"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:09:50.761Z"
+   "at": "2026-12-29T02:10:07.397Z"
   },
   "prueba2": {
    "uid": "",
