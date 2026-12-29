@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:10:18.550Z",
+ "updated": "2026-12-29T02:10:32.675Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -231,12 +231,10 @@
     "AthenaDance:EID_Worm",
     "AthenaCharacter:CID_105_Athena_Commando_F_SpaceBlack",
     "AthenaDance:eid_wiggleraisin",
-    "AthenaDance:EID_Tidy",
     "AthenaDance:EID_Floss",
     "AthenaDance:EID_KissKiss",
     "AthenaDance:EID_RideThePony_Athena",
     "AthenaDance:EID_RocketRodeo",
-    "AthenaPickaxe:Pickaxe_ID_043_OrbitingPlanets",
     "AthenaCharacter:CID_160_Athena_Commando_M_SpeedyRed",
     "AthenaCharacter:CID_156_Athena_Commando_F_FuzzyBearInd",
     "AthenaPickaxe:Pickaxe_ID_065_SpeedyRed",
@@ -781,10 +779,28 @@
      "items": [
       "AthenaGlider:Glider_ID_097_Feathers"
      ]
+    },
+    {
+     "id": "my82jvzc3zvzh5",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_043_OrbitingPlanets"
+     ]
+    },
+    {
+     "id": "my82jx8jmidb0e",
+     "items": [
+      "AthenaDance:EID_Tidy"
+     ]
+    },
+    {
+     "id": "my82jyfw9g8yas",
+     "items": [
+      "AthenaBackpack:BID_045_TacticalJungle"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:10:15.444Z"
+   "at": "2026-12-29T02:10:29.589Z"
   },
   "prueba2": {
    "uid": "",
