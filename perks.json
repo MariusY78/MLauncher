@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:22:02.278Z",
+ "updated": "2026-12-29T03:22:47.359Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -37,7 +37,12 @@
   "mariusy78": {
    "uid": "13ebcb7f40b99b89",
    "vbucks": 1000,
-   "vbucksOps": [],
+   "vbucksOps": [
+    {
+     "id": "my85407hk45tib",
+     "amount": 1000
+    }
+   ],
    "vbucksStamp": "1797227649441",
    "items": [
     "AthenaCharacter:CID_050_Athena_Commando_M_HolidayNutcracker",
@@ -900,7 +905,7 @@
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:13:20.911Z"
+   "at": "2026-12-29T03:22:09.335Z"
   },
   "prueba2": {
    "uid": "",
