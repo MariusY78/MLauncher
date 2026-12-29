@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:58:46.201Z",
+ "updated": "2026-12-29T02:08:27.553Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -54,7 +54,6 @@
     "AthenaCharacter:CID_028_Athena_Commando_F",
     "AthenaCharacter:CID_027_Athena_Commando_F",
     "AthenaCharacter:CID_024_Athena_Commando_F",
-    "AthenaCharacter:CID_023_Athena_Commando_F",
     "AthenaCharacter:CID_016_Athena_Commando_F",
     "AthenaCharacter:CID_012_Athena_Commando_M",
     "AthenaCharacter:CID_073_Athena_Commando_F_Scuba",
@@ -97,14 +96,7 @@
     "AthenaGlider:Glider_ID_013_PSBlue",
     "AthenaGlider:Glider_ID_012_TeddyBear",
     "AthenaGlider:Umbrella_Snowflake",
-    "AthenaGlider:Umbrella_Silver",
-    "AthenaGlider:Umbrella_Platinum",
-    "AthenaGlider:Umbrella_Gold",
-    "AthenaGlider:Umbrella_Bronze",
-    "AthenaGlider:Squad_Umbrella",
     "AthenaGlider:Solo_Umbrella",
-    "AthenaGlider:PreSeasonGlider_Elite",
-    "AthenaGlider:PreSeasonGlider",
     "AthenaGlider:Glider_Warthog",
     "AthenaGlider:Glider_Voyager",
     "AthenaGlider:Glider_Venom",
@@ -129,7 +121,6 @@
     "AthenaGlider:Glider_Bold",
     "AthenaGlider:FounderUmbrella",
     "AthenaGlider:FounderGlider",
-    "AthenaGlider:Duo_Umbrella",
     "AthenaDance:EID_Salute",
     "AthenaDance:EID_TrueLove",
     "AthenaDance:EID_Wave",
@@ -158,7 +149,6 @@
     "AthenaDance:Emoji_BobWhat",
     "AthenaDance:Emoji_Baited",
     "AthenaDance:Emoji_ArmFlex",
-    "AthenaDance:Emoji_Placeholder",
     "AthenaDance:Emoji_Rock",
     "AthenaDance:Emoji_Rekt",
     "AthenaDance:Emoji_PickAxe",
@@ -169,14 +159,11 @@
     "AthenaDance:Emoji_Explosion",
     "AthenaDance:Emoji_DealWithIt",
     "AthenaDance:Emoji_100APlus",
-    "AthenaSkyDiveContrail:DefaultContrail",
     "AthenaSkyDiveContrail:Trails_ID_004_BlueStreak",
     "AthenaSkyDiveContrail:Trails_ID_005_Bubbles",
     "AthenaSkyDiveContrail:Trails_ID_001_Disco",
     "AthenaSkyDiveContrail:Trails_ID_003_Fire",
     "AthenaSkyDiveContrail:Trails_ID_002_Rainbow",
-    "AthenaLoadingScreen:LSID_FierceCloudpuff",
-    "AthenaLoadingScreen:LSID_DefaultBG",
     "AthenaDance:EID_Pinwheel",
     "AthenaDance:emoji_rabid",
     "AthenaBackpack:BID_040_Wukong",
@@ -300,9 +287,7 @@
     "AthenaPickaxe:Pickaxe_ID_041_PajamaParty",
     "AthenaPickaxe:Pickaxe_ID_042_CircuitBreaker",
     "AthenaPickaxe:Pickaxe_ID_zzz_StatDebugger",
-    "AthenaSkyDiveContrail:Trails_ID_006_StarsAndStripes",
     "AthenaSkyDiveContrail:Trails_ID_007_TP",
-    "AthenaSkyDiveContrail:Trails_ID_008_RideTheLightning",
     "AthenaCharacter:CID_045_Athena_Commando_M_HolidaySweater",
     "AthenaDance:EID_DanceMoves",
     "AthenaDance:EID_Worm",
@@ -422,10 +407,16 @@
      "items": [
       "AthenaCharacter:CID_153_Athena_Commando_F_CarbideBlack"
      ]
+    },
+    {
+     "id": "my82h9v09i6bbe",
+     "items": [
+      "AthenaCharacter:CID_023_Athena_Commando_F"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-28T21:58:43.079Z"
+   "at": "2026-12-29T02:08:24.427Z"
   },
   "prueba2": {
    "uid": "",
