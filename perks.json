@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:09:49.701Z",
+ "updated": "2026-12-29T02:09:53.027Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -203,7 +203,6 @@
     "AthenaGlider:Glider_ID_029_PajamaParty",
     "AthenaGlider:Glider_ID_030_CircuitBreaker",
     "AthenaGlider:Umbrella_PaperParasol",
-    "AthenaLoadingScreen:LSID_002_Raptor",
     "AthenaLoadingScreen:LSID_003_Pickaxes",
     "AthenaLoadingScreen:LSID_004_TacticalShotgun",
     "AthenaLoadingScreen:LSID_005_SuppressedPistol",
@@ -766,10 +765,16 @@
      "items": [
       "AthenaLoadingScreen:LSID_006_Minigun"
      ]
+    },
+    {
+     "id": "my82j4h596oik9",
+     "items": [
+      "AthenaLoadingScreen:LSID_002_Raptor"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:09:46.629Z"
+   "at": "2026-12-29T02:09:50.761Z"
   },
   "prueba2": {
    "uid": "",
