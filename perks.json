@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:20:23.522Z",
+ "updated": "2026-12-29T03:22:02.278Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -8,6 +8,10 @@
     {
      "id": "my24odmi1yxt18",
      "amount": 1000
+    },
+    {
+     "id": "my853wbhuc06dy",
+     "amount": 13500
     }
    ],
    "vbucksStamp": "",
@@ -28,7 +32,7 @@
    ],
    "drops": [],
    "note": "",
-   "at": "2026-12-29T02:15:26.738Z"
+   "at": "2026-12-29T03:21:59.193Z"
   },
   "mariusy78": {
    "uid": "13ebcb7f40b99b89",
