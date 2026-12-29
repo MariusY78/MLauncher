@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:13:21.487Z",
+ "updated": "2026-12-29T02:13:24.942Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -291,30 +291,6 @@
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
-    {
-     "id": "my82hzca67x0io",
-     "items": [
-      "AthenaDance:Emoji_InLove"
-     ]
-    },
-    {
-     "id": "my82hzk4ew6wlk",
-     "items": [
-      "AthenaDance:Emoji_HotDawg"
-     ]
-    },
-    {
-     "id": "my82hzxcfcw98f",
-     "items": [
-      "AthenaDance:Emoji_Heartbroken"
-     ]
-    },
-    {
-     "id": "my82i0758kbiif",
-     "items": [
-      "AthenaDance:Emoji_FlamingRage"
-     ]
-    },
     {
      "id": "my82i0dd2dw24t",
      "items": [
@@ -890,10 +866,34 @@
      "items": [
       "AthenaDance:Emoji_GoodGame"
      ]
+    },
+    {
+     "id": "my82nm70kvt43p",
+     "items": [
+      "AthenaDance:Emoji_Positivity"
+     ]
+    },
+    {
+     "id": "my82nmcf4dai5p",
+     "items": [
+      "AthenaDance:Emoji_Number1"
+     ]
+    },
+    {
+     "id": "my82nmhnh9ohqt",
+     "items": [
+      "AthenaDance:Emoji_Majestic"
+     ]
+    },
+    {
+     "id": "my82nmmv6lwlz2",
+     "items": [
+      "AthenaDance:Emoji_Kaboom"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:13:18.145Z"
+   "at": "2026-12-29T02:13:20.911Z"
   },
   "prueba2": {
    "uid": "",
