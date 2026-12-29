@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:30.729Z",
+ "updated": "2026-12-29T02:11:34.071Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -157,7 +157,6 @@
     "AthenaCharacter:CID_095_Athena_Commando_M_Founder",
     "AthenaCharacter:CID_096_Athena_Commando_F_Founder",
     "AthenaCharacter:CID_097_Athena_Commando_F_RockerPunk",
-    "AthenaCharacter:CID_098_Athena_Commando_F_StPatty",
     "AthenaCharacter:CID_100_Athena_Commando_M_CuChulainn",
     "AthenaCharacter:CID_102_Athena_Commando_M_Raven",
     "AthenaCharacter:CID_103_Athena_Commando_M_Bunny",
@@ -877,10 +876,16 @@
      "items": [
       "AthenaBackpack:BID_040_Wukong"
      ]
+    },
+    {
+     "id": "my82laftfq3hfy",
+     "items": [
+      "AthenaCharacter:CID_098_Athena_Commando_F_StPatty"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:27.664Z"
+   "at": "2026-12-29T02:11:31.798Z"
   },
   "prueba2": {
    "uid": "",
