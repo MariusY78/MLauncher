@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:10:32.675Z",
+ "updated": "2026-12-29T02:10:39.333Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -177,7 +177,6 @@
     "AthenaDance:EID_DiscoFever",
     "AthenaDance:EID_DustOffShoulders",
     "AthenaDance:EID_Facepalm",
-    "AthenaDance:EID_HeelClick",
     "AthenaDance:EID_MakeItRain",
     "AthenaDance:EID_Robot",
     "AthenaDance:EID_RockPaperScissors",
@@ -797,10 +796,16 @@
      "items": [
       "AthenaBackpack:BID_045_TacticalJungle"
      ]
+    },
+    {
+     "id": "my82k3jurujxng",
+     "items": [
+      "AthenaDance:EID_HeelClick"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:10:29.589Z"
+   "at": "2026-12-29T02:10:36.214Z"
   },
   "prueba2": {
    "uid": "",
