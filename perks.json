@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:51.401Z",
+ "updated": "2026-12-29T02:12:02.839Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -63,14 +63,11 @@
     "AthenaBackpack:BID_022_Cupid",
     "AthenaBackpack:BID_002_RoyaleKnight",
     "AthenaBackpack:BID_001_BlueSquire",
-    "AthenaBackpack:BID_005_Raptor",
     "AthenaBackpack:BID_023_Pinkbear",
     "AthenaBackpack:BID_003_RedKnight",
     "AthenaBackpack:BID_004_BlackKnight",
     "AthenaPickaxe:HalloweenScythe",
-    "AthenaPickaxe:Pickaxe_ID_025_Dragon",
     "AthenaPickaxe:Pickaxe_ID_024_Plunger",
-    "AthenaPickaxe:Pickaxe_ID_023_SkiBoot",
     "AthenaPickaxe:SpikyPickaxe",
     "AthenaPickaxe:SkiIcePickaxe",
     "AthenaPickaxe:SickleBatPickaxe",
@@ -91,7 +88,6 @@
     "AthenaPickaxe:Pickaxe_Deathvalley",
     "AthenaPickaxe:HappyPickaxe",
     "AthenaPickaxe:BoltOnPickaxe",
-    "AthenaGlider:Glider_ID_012_TeddyBear",
     "AthenaGlider:Umbrella_Snowflake",
     "AthenaGlider:Solo_Umbrella",
     "AthenaGlider:Glider_Warthog",
@@ -110,7 +106,6 @@
     "AthenaGlider:Glider_ID_006_WinterCamo",
     "AthenaGlider:Glider_ID_005_HolidaySweater",
     "AthenaGlider:Glider_ID_004_Disco",
-    "AthenaGlider:Glider_ID_003_District",
     "AthenaGlider:Glider_ID_002_Medieval",
     "AthenaGlider:Glider_ID_001",
     "AthenaGlider:Glider_FlowerPower",
@@ -309,30 +304,6 @@
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
-    {
-     "id": "my7ti5o4te95l6",
-     "items": [
-      "AthenaCharacter:CID_015_Athena_Commando_F"
-     ]
-    },
-    {
-     "id": "my7tk64m6iethj",
-     "items": [
-      "AthenaCharacter:CID_153_Athena_Commando_F_CarbideBlack"
-     ]
-    },
-    {
-     "id": "my82h9v09i6bbe",
-     "items": [
-      "AthenaCharacter:CID_023_Athena_Commando_F"
-     ]
-    },
-    {
-     "id": "my82hjxhbxxqt4",
-     "items": [
-      "AthenaDance:SPID_112_RockPeople"
-     ]
-    },
     {
      "id": "my82hkqocxv56o",
      "items": [
@@ -902,10 +873,40 @@
      "items": [
       "AthenaGlider:Glider_ID_013_PSBlue"
      ]
+    },
+    {
+     "id": "my82lq6y3i8dns",
+     "items": [
+      "AthenaGlider:Glider_ID_012_TeddyBear"
+     ]
+    },
+    {
+     "id": "my82lrfp5fm8yc",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_023_SkiBoot"
+     ]
+    },
+    {
+     "id": "my82lsvztx5o6j",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_025_Dragon"
+     ]
+    },
+    {
+     "id": "my82luhxhv2b0p",
+     "items": [
+      "AthenaBackpack:BID_005_Raptor"
+     ]
+    },
+    {
+     "id": "my82lw6qbny93a",
+     "items": [
+      "AthenaGlider:Glider_ID_003_District"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:48.308Z"
+   "at": "2026-12-29T02:11:59.981Z"
   },
   "prueba2": {
    "uid": "",
