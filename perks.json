@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:09:44.610Z",
+ "updated": "2026-12-29T02:09:49.701Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -203,13 +203,10 @@
     "AthenaGlider:Glider_ID_029_PajamaParty",
     "AthenaGlider:Glider_ID_030_CircuitBreaker",
     "AthenaGlider:Umbrella_PaperParasol",
-    "AthenaLoadingScreen:LSID_001_Brite",
     "AthenaLoadingScreen:LSID_002_Raptor",
     "AthenaLoadingScreen:LSID_003_Pickaxes",
     "AthenaLoadingScreen:LSID_004_TacticalShotgun",
     "AthenaLoadingScreen:LSID_005_SuppressedPistol",
-    "AthenaLoadingScreen:LSID_006_Minigun",
-    "AthenaLoadingScreen:LSID_007_TacticalCommando",
     "AthenaLoadingScreen:LSID_008_KeyArt",
     "AthenaPickaxe:Pickaxe_ID_026_Brite",
     "AthenaPickaxe:Pickaxe_ID_027_Scavenger",
@@ -751,10 +748,28 @@
      "items": [
       "AthenaLoadingScreen:LSID_060_Cowgirl"
      ]
+    },
+    {
+     "id": "my82izj0fm7v4x",
+     "items": [
+      "AthenaLoadingScreen:LSID_001_Brite"
+     ]
+    },
+    {
+     "id": "my82j0yvtw8hwn",
+     "items": [
+      "AthenaLoadingScreen:LSID_007_TacticalCommando"
+     ]
+    },
+    {
+     "id": "my82j1aj9fvadr",
+     "items": [
+      "AthenaLoadingScreen:LSID_006_Minigun"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:09:41.129Z"
+   "at": "2026-12-29T02:09:46.629Z"
   },
   "prueba2": {
    "uid": "",
