@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:08:49.661Z",
+ "updated": "2026-12-29T02:09:01.765Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -165,7 +165,6 @@
     "AthenaSkyDiveContrail:Trails_ID_003_Fire",
     "AthenaSkyDiveContrail:Trails_ID_002_Rainbow",
     "AthenaDance:EID_Pinwheel",
-    "AthenaDance:emoji_rabid",
     "AthenaBackpack:BID_040_Wukong",
     "AthenaBackpack:BID_024_Space",
     "AthenaBackpack:BID_025_Tactical",
@@ -220,28 +219,6 @@
     "AthenaDance:EID_Twist",
     "AthenaDance:EID_Wiggle",
     "AthenaDance:EID_Zombie",
-    "AthenaDance:Emoji_200IQPlay",
-    "AthenaDance:Emoji_APlus",
-    "AthenaDance:Emoji_Alarm",
-    "AthenaDance:Emoji_Awww",
-    "AthenaDance:Emoji_Boombox",
-    "AthenaDance:Emoji_Bush",
-    "AthenaDance:Emoji_Comm",
-    "AthenaDance:Emoji_FlamingRage",
-    "AthenaDance:Emoji_Heartbroken",
-    "AthenaDance:Emoji_HotDawg",
-    "AthenaDance:Emoji_InLove",
-    "AthenaDance:Emoji_Kaboom",
-    "AthenaDance:Emoji_Majestic",
-    "AthenaDance:Emoji_Number1",
-    "AthenaDance:Emoji_Positivity",
-    "AthenaDance:Emoji_RocketRide",
-    "AthenaDance:Emoji_Storm",
-    "AthenaDance:Emoji_Sucker",
-    "AthenaDance:Emoji_Thief",
-    "AthenaDance:Emoji_ThumbsDown",
-    "AthenaDance:Emoji_ThumbsUp",
-    "AthenaDance:Emoji_Wow",
     "AthenaGlider:Glider_ID_015_Brite",
     "AthenaGlider:Glider_ID_016_Tactical",
     "AthenaGlider:Glider_ID_017_Assassin",
@@ -446,10 +423,154 @@
      "items": [
       "AthenaDance:Emoji_GoodGame"
      ]
+    },
+    {
+     "id": "my82huhixr2o0q",
+     "items": [
+      "AthenaDance:Emoji_Comm"
+     ]
+    },
+    {
+     "id": "my82huvgyjh3qk",
+     "items": [
+      "AthenaDance:Emoji_Wow"
+     ]
+    },
+    {
+     "id": "my82hvckgegb2w",
+     "items": [
+      "AthenaDance:Emoji_ThumbsUp"
+     ]
+    },
+    {
+     "id": "my82hvnstwmjzx",
+     "items": [
+      "AthenaDance:Emoji_ThumbsDown"
+     ]
+    },
+    {
+     "id": "my82hvxedt0sk2",
+     "items": [
+      "AthenaDance:Emoji_Thief"
+     ]
+    },
+    {
+     "id": "my82hw5p8mn4vz",
+     "items": [
+      "AthenaDance:Emoji_Sucker"
+     ]
+    },
+    {
+     "id": "my82hwq42yp292",
+     "items": [
+      "AthenaDance:Emoji_Storm"
+     ]
+    },
+    {
+     "id": "my82hx03er07ad",
+     "items": [
+      "AthenaDance:Emoji_RocketRide"
+     ]
+    },
+    {
+     "id": "my82hx8vt23nbo",
+     "items": [
+      "AthenaDance:Emoji_Rabid"
+     ]
+    },
+    {
+     "id": "my82hxthwifaog",
+     "items": [
+      "AthenaDance:Emoji_Positivity"
+     ]
+    },
+    {
+     "id": "my82hy8hzyoiqn",
+     "items": [
+      "AthenaDance:Emoji_Number1"
+     ]
+    },
+    {
+     "id": "my82hyfdx1glwp",
+     "items": [
+      "AthenaDance:Emoji_Majestic"
+     ]
+    },
+    {
+     "id": "my82hz00rcqgm4",
+     "items": [
+      "AthenaDance:Emoji_Kaboom"
+     ]
+    },
+    {
+     "id": "my82hzca67x0io",
+     "items": [
+      "AthenaDance:Emoji_InLove"
+     ]
+    },
+    {
+     "id": "my82hzk4ew6wlk",
+     "items": [
+      "AthenaDance:Emoji_HotDawg"
+     ]
+    },
+    {
+     "id": "my82hzxcfcw98f",
+     "items": [
+      "AthenaDance:Emoji_Heartbroken"
+     ]
+    },
+    {
+     "id": "my82i0758kbiif",
+     "items": [
+      "AthenaDance:Emoji_FlamingRage"
+     ]
+    },
+    {
+     "id": "my82i0dd2dw24t",
+     "items": [
+      "AthenaDance:Emoji_Bush"
+     ]
+    },
+    {
+     "id": "my82i0idxbfosj",
+     "items": [
+      "AthenaDance:Emoji_Boombox"
+     ]
+    },
+    {
+     "id": "my82i0pos8br0d",
+     "items": [
+      "AthenaDance:Emoji_Awww"
+     ]
+    },
+    {
+     "id": "my82i0xtko1six",
+     "items": [
+      "AthenaDance:Emoji_APlus"
+     ]
+    },
+    {
+     "id": "my82i165w34j1l",
+     "items": [
+      "AthenaDance:Emoji_Alarm"
+     ]
+    },
+    {
+     "id": "my82i1epykvttv",
+     "items": [
+      "AthenaDance:Emoji_200IQPlay"
+     ]
+    },
+    {
+     "id": "my82i1kq52csxd",
+     "items": [
+      "AthenaDance:Emoji_Angel"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:08:46.572Z"
+   "at": "2026-12-29T02:09:00.343Z"
   },
   "prueba2": {
    "uid": "",
