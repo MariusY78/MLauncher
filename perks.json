@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:12:42.553Z",
+ "updated": "2026-12-29T02:12:49.715Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -94,9 +94,6 @@
     "AthenaGlider:Glider_MiG",
     "AthenaGlider:Glider_ID_011_JollyRoger",
     "AthenaGlider:Glider_ID_010_Storm",
-    "AthenaGlider:Glider_ID_009_CandyCoat",
-    "AthenaGlider:Glider_ID_008_Graffiti",
-    "AthenaGlider:Glider_ID_007_TurtleShell",
     "AthenaGlider:Glider_ID_006_WinterCamo",
     "AthenaGlider:Glider_ID_005_HolidaySweater",
     "AthenaGlider:Glider_ID_004_Disco",
@@ -298,24 +295,6 @@
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
-    {
-     "id": "my82huvgyjh3qk",
-     "items": [
-      "AthenaDance:Emoji_Wow"
-     ]
-    },
-    {
-     "id": "my82hvckgegb2w",
-     "items": [
-      "AthenaDance:Emoji_ThumbsUp"
-     ]
-    },
-    {
-     "id": "my82hvnstwmjzx",
-     "items": [
-      "AthenaDance:Emoji_ThumbsDown"
-     ]
-    },
     {
      "id": "my82hvxedt0sk2",
      "items": [
@@ -897,10 +876,28 @@
      "items": [
       "AthenaGlider:Glider_RoadTrip"
      ]
+    },
+    {
+     "id": "my82mtsjnkej4s",
+     "items": [
+      "AthenaGlider:Glider_ID_009_CandyCoat"
+     ]
+    },
+    {
+     "id": "my82muka8gus9s",
+     "items": [
+      "AthenaGlider:Glider_ID_008_Graffiti"
+     ]
+    },
+    {
+     "id": "my82mw6smgivvi",
+     "items": [
+      "AthenaGlider:Glider_ID_007_TurtleShell"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:12:40.076Z"
+   "at": "2026-12-29T02:12:46.638Z"
   },
   "prueba2": {
    "uid": "",
