@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:15:16.115Z",
+ "updated": "2026-12-29T02:15:25.394Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -22,11 +22,12 @@
     "AthenaGlider:Glider_Warthog",
     "AthenaPickaxe:Pickaxe_ID_015_HolidayCandyCane",
     "AthenaGlider:Umbrella_Snowflake",
-    "AthenaCharacter:CID_315_Athena_Commando_M_TeriyakiFish"
+    "AthenaCharacter:CID_315_Athena_Commando_M_TeriyakiFish",
+    "AthenaLoadingScreen:LSID_008_KeyArt"
    ],
    "drops": [],
    "note": "",
-   "at": "2026-12-29T02:15:13.025Z"
+   "at": "2026-12-29T02:15:22.275Z"
   },
   "mariusy78": {
    "uid": "13ebcb7f40b99b89",
