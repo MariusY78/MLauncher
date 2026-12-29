@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:10:39.333Z",
+ "updated": "2026-12-29T02:10:52.353Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -198,9 +198,6 @@
     "AthenaGlider:Glider_ID_025_ShuttleA",
     "AthenaGlider:Glider_ID_026_ShuttleB",
     "AthenaGlider:Glider_ID_027_Satelite",
-    "AthenaGlider:Glider_ID_028_Googly",
-    "AthenaGlider:Glider_ID_029_PajamaParty",
-    "AthenaGlider:Glider_ID_030_CircuitBreaker",
     "AthenaGlider:Umbrella_PaperParasol",
     "AthenaLoadingScreen:LSID_003_Pickaxes",
     "AthenaLoadingScreen:LSID_004_TacticalShotgun",
@@ -802,10 +799,28 @@
      "items": [
       "AthenaDance:EID_HeelClick"
      ]
+    },
+    {
+     "id": "my82kboc9k12v8",
+     "items": [
+      "AthenaGlider:Glider_ID_028_Googly"
+     ]
+    },
+    {
+     "id": "my82kczmkm9e6q",
+     "items": [
+      "AthenaGlider:Glider_ID_029_PajamaParty"
+     ]
+    },
+    {
+     "id": "my82kdmd8vzpw7",
+     "items": [
+      "AthenaGlider:Glider_ID_030_CircuitBreaker"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:10:36.214Z"
+   "at": "2026-12-29T02:10:49.261Z"
   },
   "prueba2": {
    "uid": "",
