@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:13:10.460Z",
+ "updated": "2026-12-29T02:13:21.487Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -291,36 +291,6 @@
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
-    {
-     "id": "my82hx8vt23nbo",
-     "items": [
-      "AthenaDance:Emoji_Rabid"
-     ]
-    },
-    {
-     "id": "my82hxthwifaog",
-     "items": [
-      "AthenaDance:Emoji_Positivity"
-     ]
-    },
-    {
-     "id": "my82hy8hzyoiqn",
-     "items": [
-      "AthenaDance:Emoji_Number1"
-     ]
-    },
-    {
-     "id": "my82hyfdx1glwp",
-     "items": [
-      "AthenaDance:Emoji_Majestic"
-     ]
-    },
-    {
-     "id": "my82hz00rcqgm4",
-     "items": [
-      "AthenaDance:Emoji_Kaboom"
-     ]
-    },
     {
      "id": "my82hzca67x0io",
      "items": [
@@ -890,10 +860,40 @@
      "items": [
       "AthenaCharacter:CID_045_Athena_Commando_M_HolidaySweater"
      ]
+    },
+    {
+     "id": "my82nht43bac4h",
+     "items": [
+      "AthenaDance:Emoji_RocketRide"
+     ]
+    },
+    {
+     "id": "my82niu06j4aa1",
+     "items": [
+      "AthenaDance:Emoji_Storm"
+     ]
+    },
+    {
+     "id": "my82njhbwz8et1",
+     "items": [
+      "AthenaDance:Emoji_Rabid"
+     ]
+    },
+    {
+     "id": "my82njxzqbo1w2",
+     "items": [
+      "AthenaDance:Emoji_Hoarder"
+     ]
+    },
+    {
+     "id": "my82nkhrj0dpy2",
+     "items": [
+      "AthenaDance:Emoji_GoodGame"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:13:07.762Z"
+   "at": "2026-12-29T02:13:18.145Z"
   },
   "prueba2": {
    "uid": "",
