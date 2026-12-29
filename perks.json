@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:09:01.765Z",
+ "updated": "2026-12-29T02:09:11.858Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -128,20 +128,14 @@
     "AthenaDance:EID_Fresh",
     "AthenaDance:EID_ElectroShuffle",
     "AthenaDance:EID_Dab",
-    "AthenaDance:Emoji_Stealthy",
     "AthenaDance:Emoji_Salty",
     "AthenaDance:Emoji_RIP",
     "AthenaDance:Emoji_Rage",
     "AthenaDance:Emoji_Potion",
     "AthenaDance:Emoji_PotatoAim",
     "AthenaDance:Emoji_PeaceSign",
-    "AthenaDance:Emoji_OnFire",
     "AthenaDance:Emoji_MVP",
     "AthenaDance:Emoji_MaryBobbins",
-    "AthenaDance:Emoji_Lucky",
-    "AthenaDance:Emoji_LOL",
-    "AthenaDance:Emoji_ISeeYou",
-    "AthenaDance:Emoji_HeartHands",
     "AthenaDance:Emoji_Exclamation",
     "AthenaDance:Emoji_Disco",
     "AthenaDance:Emoji_Clapping",
@@ -152,9 +146,6 @@
     "AthenaDance:Emoji_Rock",
     "AthenaDance:Emoji_Rekt",
     "AthenaDance:Emoji_PickAxe",
-    "AthenaDance:Emoji_Headshot",
-    "AthenaDance:Emoji_GG",
-    "AthenaDance:Emoji_FoamFinger",
     "AthenaDance:Emoji_FistBump",
     "AthenaDance:Emoji_Explosion",
     "AthenaDance:Emoji_DealWithIt",
@@ -567,10 +558,76 @@
      "items": [
       "AthenaDance:Emoji_Angel"
      ]
+    },
+    {
+     "id": "my82i2ajy0ekaz",
+     "items": [
+      "AthenaDance:SPID_061_Spiderweb"
+     ]
+    },
+    {
+     "id": "my82i2m7xn1e1t",
+     "items": [
+      "AthenaDance:Emoji_IceHeart"
+     ]
+    },
+    {
+     "id": "my82i4od5sngz0",
+     "items": [
+      "AthenaDance:Emoji_Stealthy"
+     ]
+    },
+    {
+     "id": "my82i6lcc54k83",
+     "items": [
+      "AthenaDance:Emoji_OnFire"
+     ]
+    },
+    {
+     "id": "my82i7h03rtiua",
+     "items": [
+      "AthenaDance:Emoji_FoamFinger"
+     ]
+    },
+    {
+     "id": "my82i7ti2ojcle",
+     "items": [
+      "AthenaDance:Emoji_GG"
+     ]
+    },
+    {
+     "id": "my82i80ikupxf2",
+     "items": [
+      "AthenaDance:Emoji_Headshot"
+     ]
+    },
+    {
+     "id": "my82i8g0zxsi5e",
+     "items": [
+      "AthenaDance:Emoji_HeartHands"
+     ]
+    },
+    {
+     "id": "my82i8mg0kyo3s",
+     "items": [
+      "AthenaDance:Emoji_ISeeYou"
+     ]
+    },
+    {
+     "id": "my82i8yj5ppiki",
+     "items": [
+      "AthenaDance:Emoji_LOL"
+     ]
+    },
+    {
+     "id": "my82i9p7gkihke",
+     "items": [
+      "AthenaDance:Emoji_Lucky"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:09:00.343Z"
+   "at": "2026-12-29T02:09:10.873Z"
   },
   "prueba2": {
    "uid": "",
