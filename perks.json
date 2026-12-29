@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:08:41.650Z",
+ "updated": "2026-12-29T02:08:49.661Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -220,7 +220,6 @@
     "AthenaDance:EID_Twist",
     "AthenaDance:EID_Wiggle",
     "AthenaDance:EID_Zombie",
-    "AthenaDance:Emoji_1HP",
     "AthenaDance:Emoji_200IQPlay",
     "AthenaDance:Emoji_APlus",
     "AthenaDance:Emoji_Alarm",
@@ -229,9 +228,7 @@
     "AthenaDance:Emoji_Bush",
     "AthenaDance:Emoji_Comm",
     "AthenaDance:Emoji_FlamingRage",
-    "AthenaDance:Emoji_GoodGame",
     "AthenaDance:Emoji_Heartbroken",
-    "AthenaDance:Emoji_Hoarder",
     "AthenaDance:Emoji_HotDawg",
     "AthenaDance:Emoji_InLove",
     "AthenaDance:Emoji_Kaboom",
@@ -425,10 +422,34 @@
      "items": [
       "AthenaDance:SPID_102_GGAztec"
      ]
+    },
+    {
+     "id": "my82hndntbw1nn",
+     "items": [
+      "AthenaDance:SPID_025_CrazyCastle"
+     ]
+    },
+    {
+     "id": "my82hog74dqysq",
+     "items": [
+      "AthenaDance:Emoji_1HP"
+     ]
+    },
+    {
+     "id": "my82hq38ensydo",
+     "items": [
+      "AthenaDance:Emoji_Hoarder"
+     ]
+    },
+    {
+     "id": "my82hqy7856iwg",
+     "items": [
+      "AthenaDance:Emoji_GoodGame"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:08:38.537Z"
+   "at": "2026-12-29T02:08:46.572Z"
   },
   "prueba2": {
    "uid": "",
