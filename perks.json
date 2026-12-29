@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:11:03.289Z",
+ "updated": "2026-12-29T02:11:09.201Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -135,9 +135,7 @@
     "AthenaSkyDiveContrail:Trails_ID_002_Rainbow",
     "AthenaBackpack:BID_040_Wukong",
     "AthenaBackpack:BID_024_Space",
-    "AthenaBackpack:BID_025_Tactical",
     "AthenaBackpack:BID_026_Brite",
-    "AthenaBackpack:BID_027_Scavenger",
     "AthenaBackpack:BID_028_SpaceBlack",
     "AthenaBackpack:BID_029_RetroGrey",
     "AthenaBackpack:BID_030_TacticalRogue",
@@ -211,7 +209,6 @@
     "AthenaPickaxe:Pickaxe_ID_032_Tactical",
     "AthenaPickaxe:Pickaxe_ID_034_RockerPunk",
     "AthenaPickaxe:Pickaxe_ID_035_Prismatic",
-    "AthenaPickaxe:Pickaxe_ID_036_CuChulainn",
     "AthenaPickaxe:Pickaxe_ID_037_Stealth",
     "AthenaPickaxe:Pickaxe_ID_038_Carrot",
     "AthenaPickaxe:Pickaxe_ID_039_TacticalBlack",
@@ -827,10 +824,28 @@
      "items": [
       "AthenaPickaxe:Pickaxe_ID_033_PotOfGold"
      ]
+    },
+    {
+     "id": "my82ko1yd7fp4p",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_036_CuChulainn"
+     ]
+    },
+    {
+     "id": "my82kq109reztt",
+     "items": [
+      "AthenaBackpack:BID_025_Tactical"
+     ]
+    },
+    {
+     "id": "my82kqlmizy4sl",
+     "items": [
+      "AthenaBackpack:BID_027_Scavenger"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:11:00.189Z"
+   "at": "2026-12-29T02:11:06.087Z"
   },
   "prueba2": {
    "uid": "",
