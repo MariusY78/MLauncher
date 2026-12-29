@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:10:10.513Z",
+ "updated": "2026-12-29T02:10:18.550Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -266,7 +266,6 @@
     "AthenaGlider:Glider_ID_090_Celestial",
     "AthenaCharacter:CID_235_Athena_Commando_M_Scarecrow",
     "AthenaCharacter:CID_228_Athena_Commando_M_Vampire",
-    "AthenaGlider:Glider_ID_097_Feathers",
     "AthenaGlider:Glider_ID_094_SamuraiUltra",
     "AthenaDance:EID_WIR",
     "AthenaDance:EID_ScoreCard",
@@ -776,10 +775,16 @@
      "items": [
       "AthenaPickaxe:Pickaxe_ID_155_ValentinesFrozen"
      ]
+    },
+    {
+     "id": "my82jnizs05y3r",
+     "items": [
+      "AthenaGlider:Glider_ID_097_Feathers"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:10:07.397Z"
+   "at": "2026-12-29T02:10:15.444Z"
   },
   "prueba2": {
    "uid": "",
