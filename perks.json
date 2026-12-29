@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:09:19.932Z",
+ "updated": "2026-12-29T02:09:30.769Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -128,22 +128,11 @@
     "AthenaDance:EID_Fresh",
     "AthenaDance:EID_ElectroShuffle",
     "AthenaDance:EID_Dab",
-    "AthenaDance:Emoji_Salty",
-    "AthenaDance:Emoji_Exclamation",
-    "AthenaDance:Emoji_Disco",
-    "AthenaDance:Emoji_Clapping",
-    "AthenaDance:Emoji_Bullseye",
-    "AthenaDance:Emoji_Rock",
-    "AthenaDance:Emoji_FistBump",
-    "AthenaDance:Emoji_Explosion",
-    "AthenaDance:Emoji_DealWithIt",
-    "AthenaDance:Emoji_100APlus",
     "AthenaSkyDiveContrail:Trails_ID_004_BlueStreak",
     "AthenaSkyDiveContrail:Trails_ID_005_Bubbles",
     "AthenaSkyDiveContrail:Trails_ID_001_Disco",
     "AthenaSkyDiveContrail:Trails_ID_003_Fire",
     "AthenaSkyDiveContrail:Trails_ID_002_Rainbow",
-    "AthenaDance:EID_Pinwheel",
     "AthenaBackpack:BID_040_Wukong",
     "AthenaBackpack:BID_024_Space",
     "AthenaBackpack:BID_025_Tactical",
@@ -684,10 +673,76 @@
      "items": [
       "AthenaDance:Emoji_BobWhat"
      ]
+    },
+    {
+     "id": "my82ihjpl91qmb",
+     "items": [
+      "AthenaDance:Emoji_Bullseye"
+     ]
+    },
+    {
+     "id": "my82ii5dr8w5du",
+     "items": [
+      "AthenaDance:Emoji_Clapping"
+     ]
+    },
+    {
+     "id": "my82iihvjbwjzt",
+     "items": [
+      "AthenaDance:Emoji_DealWithIt"
+     ]
+    },
+    {
+     "id": "my82iishq5twcn",
+     "items": [
+      "AthenaDance:Emoji_Disco"
+     ]
+    },
+    {
+     "id": "my82iiyyta2yj7",
+     "items": [
+      "AthenaDance:Emoji_Exclamation"
+     ]
+    },
+    {
+     "id": "my82ij8zbx72fl",
+     "items": [
+      "AthenaDance:Emoji_Explosion"
+     ]
+    },
+    {
+     "id": "my82ijdy813dvl",
+     "items": [
+      "AthenaDance:Emoji_FistBump"
+     ]
+    },
+    {
+     "id": "my82ijts4fmvuh",
+     "items": [
+      "AthenaDance:Emoji_Rock"
+     ]
+    },
+    {
+     "id": "my82ikanebpnw5",
+     "items": [
+      "AthenaDance:Emoji_100APlus"
+     ]
+    },
+    {
+     "id": "my82ikryr2tqb8",
+     "items": [
+      "AthenaDance:Emoji_Salty"
+     ]
+    },
+    {
+     "id": "my82imoijetlpa",
+     "items": [
+      "AthenaDance:EID_Pinwheel"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:09:16.854Z"
+   "at": "2026-12-29T02:09:27.689Z"
   },
   "prueba2": {
    "uid": "",
