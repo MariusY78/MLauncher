@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:09:41.197Z",
+ "updated": "2026-12-29T02:09:44.610Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -745,10 +745,16 @@
      "items": [
       "AthenaLoadingScreen:LSID_079_Plane"
      ]
+    },
+    {
+     "id": "my82ix1mn6jenx",
+     "items": [
+      "AthenaLoadingScreen:LSID_060_Cowgirl"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:09:38.086Z"
+   "at": "2026-12-29T02:09:41.129Z"
   },
   "prueba2": {
    "uid": "",
