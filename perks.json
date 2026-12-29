@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:13:06.941Z",
+ "updated": "2026-12-29T02:13:10.460Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -188,7 +188,6 @@
     "AthenaPickaxe:Pickaxe_ID_042_CircuitBreaker",
     "AthenaPickaxe:Pickaxe_ID_zzz_StatDebugger",
     "AthenaSkyDiveContrail:Trails_ID_007_TP",
-    "AthenaCharacter:CID_045_Athena_Commando_M_HolidaySweater",
     "AthenaDance:EID_DanceMoves",
     "AthenaDance:EID_Worm",
     "AthenaCharacter:CID_105_Athena_Commando_F_SpaceBlack",
@@ -292,12 +291,6 @@
     "AthenaSkyDiveContrail:Trails_ID_065_DJRemix"
    ],
    "drops": [
-    {
-     "id": "my82hx03er07ad",
-     "items": [
-      "AthenaDance:Emoji_RocketRide"
-     ]
-    },
     {
      "id": "my82hx8vt23nbo",
      "items": [
@@ -891,10 +884,16 @@
      "items": [
       "AthenaCharacter:CID_051_Athena_Commando_M_HolidayElf"
      ]
+    },
+    {
+     "id": "my82nchg970iam",
+     "items": [
+      "AthenaCharacter:CID_045_Athena_Commando_M_HolidaySweater"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:13:03.834Z"
+   "at": "2026-12-29T02:13:07.762Z"
   },
   "prueba2": {
    "uid": "",
