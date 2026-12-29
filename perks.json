@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:10:52.353Z",
+ "updated": "2026-12-29T02:11:03.289Z",
  "players": {
   "bruno_lc87": {
    "uid": "3b5c02a7cfb206e1",
@@ -207,10 +207,8 @@
     "AthenaPickaxe:Pickaxe_ID_027_Scavenger",
     "AthenaPickaxe:Pickaxe_ID_028_Space",
     "AthenaPickaxe:Pickaxe_ID_029_Assassin",
-    "AthenaPickaxe:Pickaxe_ID_030_ArtDeco",
     "AthenaPickaxe:Pickaxe_ID_031_Squeak",
     "AthenaPickaxe:Pickaxe_ID_032_Tactical",
-    "AthenaPickaxe:Pickaxe_ID_033_PotOfGold",
     "AthenaPickaxe:Pickaxe_ID_034_RockerPunk",
     "AthenaPickaxe:Pickaxe_ID_035_Prismatic",
     "AthenaPickaxe:Pickaxe_ID_036_CuChulainn",
@@ -817,10 +815,22 @@
      "items": [
       "AthenaGlider:Glider_ID_030_CircuitBreaker"
      ]
+    },
+    {
+     "id": "my82kklsnwpu3z",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_030_ArtDeco"
+     ]
+    },
+    {
+     "id": "my82km1v5jrysy",
+     "items": [
+      "AthenaPickaxe:Pickaxe_ID_033_PotOfGold"
+     ]
     }
    ],
    "note": "",
-   "at": "2026-12-29T02:10:49.261Z"
+   "at": "2026-12-29T02:11:00.189Z"
   },
   "prueba2": {
    "uid": "",
